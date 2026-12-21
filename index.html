@@ -445,7 +445,7 @@ header.fix.show,header.fix:focus-within{transform:none}
 <dialog id="menu" aria-label="Menu">
   <div class="mt pad"><svg viewBox="0 0 64 32" aria-hidden="true"><defs><linearGradient id="fag4" x1="0" y1="0" x2="64" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#16a7b6"/><stop offset=".3" stop-color="#2a6be0"/><stop offset=".55" stop-color="#6a35e0"/><stop offset=".8" stop-color="#b532c6"/><stop offset="1" stop-color="#e3354f"/></linearGradient></defs><g transform="translate(7 0) skewX(-12)" fill="url(#fag4)"><path d="M0 0H33.5L31.2 7H7V13H17V19.5H7V32H0Z"/><path d="M31.5 0H39.5L50 32H42.6L40.6 26H30.4L28.4 32H21ZM35.5 10.5L32.2 20.5H38.8Z" fill-rule="evenodd"/><rect class="pt" x="53" y="25" width="7" height="7"/></g></svg><button class="mbtn" type="button" id="mclose" aria-label="Chiudi il menu"></button></div>
   <nav class="pad" aria-label="Menu del telefono"><a href="#servizi">Servizi</a><a href="#metodo">Metodo</a><a href="#chi-sono">Chi sono</a><a href="#contatti">Contatti</a></nav>
-  <div class="mf pad"><a href="mailto:alvianifrancesco@gmail.com">alvianifrancesco@gmail.com</a><a href="https://www.instagram.com/alvioh/" target="_blank" rel="noopener">@alvioh</a></div>
+  <div class="mf pad"><a href="mailto:info@francescoalviani.it">info@francescoalviani.it</a><a href="https://www.instagram.com/alvioh/" target="_blank" rel="noopener">@alvioh</a></div>
 </dialog>
 
 <main id="top">
@@ -571,7 +571,7 @@ header.fix.show,header.fix:focus-within{transform:none}
   </div>
   <div>
     <div class="lines">
-      <a href="mailto:alvianifrancesco@gmail.com">alvianifrancesco@gmail.com<small>Email</small></a>
+      <a href="mailto:info@francescoalviani.it">info@francescoalviani.it<small>Email</small></a>
       <a href="https://www.instagram.com/alvioh/" target="_blank" rel="noopener">@alvioh<small>Instagram</small></a>
       <div>Desenzano del Garda (BS)<small>Anche da remoto</small></div>
     </div>
@@ -642,8 +642,8 @@ row.addEventListener('wheel',e=>{
 
 const copied=document.getElementById('copied');
 document.getElementById('copy').addEventListener('click',async()=>{
-  try{await navigator.clipboard.writeText('alvianifrancesco@gmail.com');copied.textContent='Email copiata'}
-  catch{copied.textContent='alvianifrancesco@gmail.com'}
+  try{await navigator.clipboard.writeText('info@francescoalviani.it');copied.textContent='Email copiata'}
+  catch{copied.textContent='info@francescoalviani.it'}
 });
 }
 
@@ -732,7 +732,7 @@ let lc=0,lt;document.querySelector('.logo').addEventListener('click',e=>{lc++;cl
 let tap=0;document.querySelector('.me').addEventListener('click',e=>{if(e.target.closest('a'))return;const n=Date.now();if(n-tap<400){tap=0;burst(e.clientX,e.clientY,120);say('Ciao! Sono Francesco 👋')}else tap=n});
 // 5. inactive tab
 const t0=document.title;document.addEventListener('visibilitychange',()=>document.title=document.hidden?'Torna qui, ti aspetto 👀':t0);
-console.log('%cCiao, curioso! 👀','font:700 20px sans-serif;color:#b532c6');console.log('Prova: ↑↑↓↓←→←→ B A sul sito, oppure scrivi "sito" o "gg". Ti piace come è fatto? alvianifrancesco@gmail.com');
+console.log('%cCiao, curioso! 👀','font:700 20px sans-serif;color:#b532c6');console.log('Prova: ↑↑↓↓←→←→ B A sul sito, oppure scrivi "sito" o "gg". Ti piace come è fatto? info@francescoalviani.it');
 }
 </script>
 </body>

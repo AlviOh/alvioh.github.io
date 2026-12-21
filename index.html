@@ -427,6 +427,52 @@ header.fix.show,header.fix:focus-within{transform:none}
 @supports not (color:light-dark(#fff,#000)){
   :root{--bg:#0b0b0c;--ink:#f3f3f1;--mute:#a3a3a0;--tile:#19191a;--line:#2d2d2e}
 }
+
+/* modulo contatti */
+.contact{align-items:start}
+.cf{display:grid;gap:14px;margin-bottom:26px}
+.cf label{display:grid;gap:6px;font-weight:600;font-size:15px}
+.cf input:not([type=checkbox]),.cf textarea{font:500 17px/1.4 Archivo,system-ui,sans-serif;color:#fff;background:#19191a;border:1.5px solid #4a4a4d;border-radius:0;padding:12px 14px;width:100%;min-height:50px;transition:border-color .2s,background .2s}
+.cf textarea{min-height:104px;resize:vertical;display:block}
+.cf ::placeholder{color:#9a9a97;opacity:1}
+.cf input:focus,.cf textarea:focus{outline:none;border-color:#a78bff;background:#1f1f22}
+.cf .bad{border-color:#ff6b81!important}
+.cf .btn{background:var(--grad);border:0;color:#fff;min-height:52px;font-size:15px;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.cf .btn[disabled]{opacity:.6;cursor:default}
+.cf .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.contact .cf .st{margin:0;font-size:15px;font-weight:600;color:#fff;max-width:none}
+.cf .st:empty{display:none}
+.cf .st.err{color:#ff97a6}
+.contact .cf p.info{margin:0;color:#a3a3a0;max-width:none}
+.done{border:1.5px solid #3ddc84;padding:22px;margin-bottom:26px}
+.done strong{display:block;font-family:"Russo One",sans-serif;font-weight:400;font-size:24px;text-transform:uppercase}
+.contact .done p{margin:6px 0 0;color:#d5d5d2}
+
+/* sitino: il piccolo sito che saluta */
+#sit{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:45;display:flex;align-items:flex-end;gap:10px;visibility:hidden;transform:translateY(130px);transition:transform .7s cubic-bezier(.3,1.5,.5,1),visibility 0s .7s}
+#sit.on{visibility:visible;transform:none;transition:transform .7s cubic-bezier(.3,1.5,.5,1)}
+#sit .bub{position:relative;background:#fff;color:#0b0b0c;width:208px;padding:12px 34px 12px 14px;margin-bottom:26px;font-size:14px;line-height:1.35;text-decoration:none;box-shadow:0 10px 34px rgba(0,0,0,.45);transform-origin:100% 80%;transform:scale(0);opacity:0;visibility:hidden;transition:transform .4s cubic-bezier(.3,1.5,.5,1),opacity .2s,visibility 0s .4s}
+#sit.talk .bub{transform:none;opacity:1;visibility:visible;transition:transform .4s cubic-bezier(.3,1.5,.5,1),opacity .2s}
+#sit .bub b{display:block;font-family:"Russo One",sans-serif;font-weight:400;font-size:16px;text-transform:uppercase;margin-bottom:2px}
+#sit .bub u{text-underline-offset:3px;font-weight:700}
+#sit .bub::after{content:"";position:absolute;right:-9px;bottom:14px;border:10px solid transparent;border-right:0;border-left-color:#fff}
+#sit .x{position:absolute;right:66px;top:0;width:40px;height:40px;margin-right:12px;border:0;background:none;color:#0b0b0c;font-size:20px;line-height:1;cursor:pointer;visibility:hidden;z-index:1}
+#sit.talk .x{visibility:visible}
+#sit .pal{flex:none;width:66px;height:66px;padding:0;border:0;background:none;cursor:pointer;display:block;filter:drop-shadow(0 6px 14px rgba(0,0,0,.5))}
+#sit .pal svg{width:100%;height:100%;overflow:visible;display:block}
+#sit .eye{transform-box:fill-box;transform-origin:center}
+#sit .pu{transition:transform .12s}
+@media(prefers-reduced-motion:no-preference){
+  #sit .bd{animation:sfloat 3.2s ease-in-out infinite}
+  #sit .eye{animation:sblink 4.6s infinite}
+  #sit.talk .hand{animation:swave .7s ease-in-out 5}
+  #sit .hand{transform-box:fill-box;transform-origin:30% 100%}
+}
+@media(prefers-reduced-motion:reduce){#sit,#sit .bub{transition:none!important}}
+@keyframes sfloat{50%{transform:translateY(-3px)}}
+@keyframes sblink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+@keyframes swave{50%{transform:rotate(24deg)}}
+@media(max-height:500px){#sit .pal{width:54px;height:54px}#sit .x{right:54px}}
 </style>
 </head>
 <body>
@@ -570,19 +616,37 @@ header.fix.show,header.fix:focus-within{transform:none}
 <section class="contact pad" id="contatti">
   <div>
     <h2>Parliamo del tuo <span>sito.</span></h2>
-    <p>Raccontami la tua attività e il tuo obiettivo. Ti rispondo di persona con una proposta concreta e un preventivo gratuito, senza impegno.</p>
+    <p>Raccontami la tua attività e il tuo obiettivo. Bastano tre righe: ti rispondo di persona con una proposta concreta e un preventivo gratuito, senza impegno.</p>
   </div>
   <div>
+    <form class="cf" id="cf" novalidate>
+      <label>Nome<input name="name" autocomplete="name" maxlength="80" required></label>
+      <label>Email o telefono<input name="contact" autocomplete="email" maxlength="120" placeholder="Dove posso risponderti" required></label>
+      <label>Cosa ti serve?<textarea name="message" rows="3" maxlength="2000" placeholder="Es. un sito per il mio ristorante" required></textarea></label>
+      <div class="hp" aria-hidden="true"><label>Lascia vuoto<input type="checkbox" name="botcheck" tabindex="-1"></label></div>
+      <p class="st" id="cfst" role="status"></p>
+      <button class="btn" type="submit">Invia la richiesta</button>
+      <p class="info">Uso i tuoi dati solo per risponderti: <a href="privacy.html">informativa privacy</a>.</p>
+    </form>
     <div class="lines">
       <a href="mailto:info@francescoalviani.it">info@francescoalviani.it<small>Email</small></a>
       <a href="https://www.instagram.com/alvioh/" target="_blank" rel="noopener">@alvioh<small>Instagram</small></a>
       <div>Desenzano del Garda (BS)<small>Anche da remoto</small></div>
     </div>
     <div class="copy"><button class="btn" type="button" id="copy">Copia l'email</button><span id="copied" role="status"></span></div>
-    <p class="info">Uso i tuoi dati solo per risponderti: <a href="privacy.html">informativa privacy</a>.</p>
   </div>
 </section>
 </main>
+
+<aside id="sit" aria-label="Scrivimi">
+  <a class="bub" href="#contatti"><b>Ti serve un sito?</b>Raccontamelo in tre righe. <u>Scrivimi qui</u></a>
+  <button class="x" type="button" aria-label="Chiudi il suggerimento">×</button>
+  <button class="pal" type="button" aria-label="Vai al modulo di contatto"><svg viewBox="0 0 66 66" aria-hidden="true"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16a7b6"/><stop offset=".35" stop-color="#2a6be0"/><stop offset=".6" stop-color="#6a35e0"/><stop offset=".82" stop-color="#b532c6"/><stop offset="1" stop-color="#e3354f"/></linearGradient></defs>
+    <g class="bd"><path d="M20 58v5M36 58v5" stroke="#fff" stroke-width="4" stroke-linecap="round"/><rect x="3" y="12" width="50" height="47" rx="9" fill="url(#sg)"/><rect x="7" y="23" width="42" height="32" rx="5" fill="#0b0b0c"/><g fill="#fff"><circle cx="11" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/><circle cx="24" cy="17.5" r="2"/></g>
+    <g class="eye"><ellipse cx="20" cy="35" rx="5.6" ry="6.6" fill="#fff"/><ellipse cx="36" cy="35" rx="5.6" ry="6.6" fill="#fff"/><g class="pu" fill="#0b0b0c"><circle cx="20" cy="35.6" r="2.9"/><circle cx="36" cy="35.6" r="2.9"/></g></g>
+    <path d="M23 46.5q5 4.6 10 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></g>
+    <path class="hand" d="M50 8l13 8.4-6 1.6 3.4 6.4-3.6 1.8-3.3-6.3-4.2 4z" fill="#fff" stroke="#0b0b0c" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+</aside>
 
 <footer class="pad">
   <div class="big" id="big" role="img" aria-label="Logo FA di Francesco Alviani" title="Prova a cliccarmi"><svg viewBox="0 0 64 32"><defs><linearGradient id="fag3" x1="0" y1="0" x2="64" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#16a7b6"/><stop offset=".3" stop-color="#2a6be0"/><stop offset=".55" stop-color="#6a35e0"/><stop offset=".8" stop-color="#b532c6"/><stop offset="1" stop-color="#e3354f"/></linearGradient></defs><g transform="translate(7 0) skewX(-12)" fill="url(#fag3)"><path class="pc" d="M0 0H33.5L31.2 7H7V13H17V19.5H7V32H0Z"/><path class="pc" d="M31.5 0H39.5L50 32H42.6L40.6 26H30.4L28.4 32H21ZM35.5 10.5L32.2 20.5H38.8Z" fill-rule="evenodd"/><rect class="pc" x="53" y="25" width="7" height="7"/></g></svg></div>
@@ -643,6 +707,41 @@ row.addEventListener('wheel',e=>{
   const max=row.scrollWidth-row.clientWidth,d=e.deltaMode==1?e.deltaY*40:e.deltaY;
   if((d>0&&row.scrollLeft<max-1)||(d<0&&row.scrollLeft>1)){e.preventDefault();row.style.scrollSnapType='none';row.scrollLeft+=d;clearTimeout(row._w);row._w=setTimeout(()=>row.style.scrollSnapType='',200)}
 },{passive:false});
+
+// modulo: con la chiave Web3Forms arriva via email, senza chiave apre il programma di posta
+const FORM_KEY='';
+const cf=document.getElementById('cf'),cfst=document.getElementById('cfst');
+cf.addEventListener('input',e=>{e.target.classList.remove('bad');e.target.removeAttribute('aria-invalid')});
+cf.addEventListener('submit',async e=>{e.preventDefault();
+  const f=cf.elements,name=f.name.value.trim(),contact=f.contact.value.trim(),message=f.message.value.trim();
+  const isMail=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contact),isTel=/^[+\d][\d\s./()-]{6,}$/.test(contact);
+  const err=(el,m)=>{el.classList.add('bad');el.setAttribute('aria-invalid','true');cfst.className='st err';cfst.textContent=m;el.focus()};
+  if(!name)return err(f.name,'Scrivi il tuo nome.');
+  if(!isMail&&!isTel)return err(f.contact,"Controlla l'email o il numero di telefono.");
+  if(!message)return err(f.message,'Dimmi in due parole cosa ti serve.');
+  cfst.className='st';
+  if(!FORM_KEY){location.href='mailto:info@francescoalviani.it?subject='+encodeURIComponent('Richiesta dal sito: '+name)+'&body='+encodeURIComponent(message+'\n\n'+name+'\n'+contact);cfst.textContent='Ti ho aperto la posta con il messaggio pronto: premi Invia. Se non si apre, scrivi a info@francescoalviani.it.';return}
+  const b=cf.querySelector('.btn');b.disabled=true;b.textContent='Invio in corso…';cfst.textContent='';
+  try{
+    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:FORM_KEY,subject:'Richiesta dal sito: '+name,from_name:'Sito francescoalviani.it',Nome:name,Contatto:contact,Messaggio:message,...(isMail?{email:contact}:{}),...(f.botcheck.checked?{botcheck:true}:{})})});
+    const j=await r.json();if(!r.ok||!j.success)throw 0;
+    const d=document.createElement('div');d.className='done';d.tabIndex=-1;d.innerHTML='<strong>Richiesta inviata.</strong><p>Grazie, ti rispondo al più presto.</p>';cf.replaceWith(d);d.focus({preventScroll:true});
+    const q=d.getBoundingClientRect();burst(q.left+q.width/2,q.top+20,120)
+  }catch{b.disabled=false;b.textContent='Invia la richiesta';cfst.className='st err';cfst.textContent='Invio non riuscito. Riprova o scrivi a info@francescoalviani.it.'}
+});
+// sitino: spunta da un angolo, saluta e porta al modulo
+{const sit=document.getElementById('sit'),pu=sit.querySelector('.pu'),pal=sit.querySelector('.pal'),con=document.getElementById('contatti');
+let off=false,near=false,started=false,tk;
+const talk=()=>{sit.classList.add('talk');clearTimeout(tk);tk=setTimeout(()=>sit.classList.remove('talk'),11000)};
+const show=()=>{if(off||near||!document.getElementById('cf'))return;sit.classList.add('on');if(!started){started=true;setTimeout(()=>{if(!off&&!near)talk()},700)}};
+const go2=e=>{e.preventDefault();con.scrollIntoView({behavior:rm?'auto':'smooth'});setTimeout(()=>{const i=document.querySelector('#cf input');if(i)i.focus({preventScroll:matchMedia('(min-width:861px)').matches})},rm?0:900)};
+sit.querySelector('.bub').addEventListener('click',go2);pal.addEventListener('click',go2);
+pal.addEventListener('pointerenter',e=>{if(e.pointerType=='mouse')talk()});
+sit.querySelector('.x').addEventListener('click',()=>{off=true;sit.classList.remove('on','talk')});
+new IntersectionObserver(([e])=>{near=e.isIntersecting;if(near)sit.classList.remove('on','talk');else if(started)show()}).observe(con);
+let armed=false;addEventListener('scroll',()=>{if(!armed&&scrollY>innerHeight*.6){armed=true;setTimeout(show,600)}},{passive:true});
+setTimeout(show,14000);
+addEventListener('pointermove',e=>{const r=pal.getBoundingClientRect(),x=e.clientX-r.left-28,y=e.clientY-r.top-35,d=Math.hypot(x,y)||1,k=Math.min(2.6,d/40);pu.style.transform=`translate(${x/d*k}px,${y/d*k*1.1}px)`},{passive:true})}
 
 const copied=document.getElementById('copied');
 document.getElementById('copy').addEventListener('click',async()=>{
@@ -718,7 +817,7 @@ const burst=(x,y,n=140)=>{if(rm)return;for(let i=0;i<n;i++){const a=Math.random(
     if(parts.length)requestAnimationFrame(f);else{run=false;cx.clearRect(0,0,innerWidth,innerHeight)}})()}};
 // 1. Konami code -> modalità eSports
 const kon=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];let kp=0,typed='';
-addEventListener('keydown',e=>{
+addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;
   const k=e.key.length==1?e.key.toLowerCase():e.key;
   kp=k==kon[kp]?kp+1:(k==kon[0]?1:0);
   if(kp==kon.length){kp=0;document.documentElement.classList.toggle('party');burst(innerWidth/2,innerHeight/2,220);say(document.documentElement.classList.contains('party')?'Modalità eSports attivata · GG!':'Modalità eSports disattivata')}

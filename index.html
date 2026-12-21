@@ -129,9 +129,9 @@ header nav a{font-size:14px;font-weight:600;text-decoration:none;text-transform:
 
 /* gradient hit panel */
 .hit h2.t{margin-bottom:18px}
-.hit .box{position:relative;background:var(--grad);color:#fff;overflow:hidden;min-height:clamp(380px,40vw,520px)}
-.hit .box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(1.5) contrast(1.1);mix-blend-mode:multiply;opacity:.6}
-.hit .box>div{position:relative;padding:clamp(24px,3.4vw,48px);max-width:560px}
+.hit .box{position:relative;background:linear-gradient(100deg,#0c1236,#23104a 45%,#0b0b0c);color:#fff;overflow:hidden;min-height:clamp(440px,46vw,760px);display:flex;align-items:center}
+.hit .box img{position:absolute;inset:0 0 0 auto;width:60%;height:100%;object-fit:cover;object-position:70% 42%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 34%);mask-image:linear-gradient(90deg,transparent,#000 34%)}
+.hit .box>div{position:relative;padding:clamp(24px,3.4vw,48px);width:50%;max-width:640px}
 .hit h3{font-size:clamp(24px,2.6vw,34px);margin-bottom:12px}
 .hit p{font-weight:500;margin:0 0 12px}
 .big3{display:flex;flex-wrap:wrap;gap:26px;margin-top:20px}
@@ -371,7 +371,9 @@ header.fix.show,header.fix:focus-within{transform:none}
   .steps div{min-height:0;display:grid;grid-template-columns:74px minmax(0,1fr);gap:0 14px;padding:20px 18px}
   .steps strong{font-size:44px;grid-row:span 2;margin:0}
   .steps h3{margin:0 0 6px}
-  .hit .box{min-height:0}
+  .hit .box{min-height:0;display:block}
+  .hit .box img{position:static;width:100%;height:auto;aspect-ratio:1;-webkit-mask-image:linear-gradient(0deg,transparent,#000 26%);mask-image:linear-gradient(0deg,transparent,#000 26%)}
+  .hit .box>div{width:auto;max-width:none;padding-top:0}
   .big3{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:20px}
   .path li{grid-template-columns:minmax(0,92px) minmax(0,1fr);gap:2px 14px}
   .contact h2{font-size:clamp(34px,11.5vw,72px)}
@@ -524,7 +526,7 @@ header.fix.show,header.fix:focus-within{transform:none}
 <section class="hit sec pad" aria-label="eSports">
   <h2 class="t">Mentalità da professionista.</h2>
   <div class="box">
-    <img src="img/notte-2000.webp" srcset="img/notte-900.webp 900w, img/notte-1400.webp 1400w, img/notte-2000.webp 2000w" sizes="100vw" alt="" loading="lazy">
+    <img src="img/esports-1400.webp" srcset="img/esports-800.webp 800w, img/esports-1400.webp 1400w, img/esports-2200.webp 2200w" sizes="(max-width: 760px) 100vw, 60vw" width="2200" height="2200" alt="Il palco della eSerie A TIM visto dall'alto: Francesco Alviani gioca alla postazione AlviOh con la maglia della Sampdoria" loading="lazy">
     <div>
       <h3>Dalla eSerie A allo sviluppo web.</h3>
       <p>Nella stagione 2020/21 ho gareggiato da professionista in eSerie A con la U.C. Sampdoria. A quel livello contano la preparazione quotidiana, il lavoro di squadra e la lucidità quando la pressione sale.</p>

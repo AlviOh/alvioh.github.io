@@ -2,19 +2,24 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Francesco Alviani | Web developer a Desenzano del Garda</title>
 <meta name="description" content="Francesco Alviani, web developer di Desenzano del Garda. Siti vetrina, e-commerce, landing page e restyling. Preventivo gratuito.">
+<link rel="canonical" href="https://alvioh.github.io/">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://alvioh.github.io/">
 <meta property="og:title" content="Francesco Alviani | Web developer">
 <meta property="og:description" content="Francesco Alviani, web developer di Desenzano del Garda. Siti vetrina, e-commerce, landing page e restyling. Preventivo gratuito.">
 <meta property="og:image" content="https://alvioh.github.io/anteprima.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-2%20-16%2068%2064%22%3E%3Crect%20x%3D%22-2%22%20y%3D%22-16%22%20width%3D%2268%22%20height%3D%2264%22%20rx%3D%2212%22%20fill%3D%22%230b0b0c%22/%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22fag%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%2264%22%20y2%3D%220%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2316a7b6%22/%3E%3Cstop%20offset%3D%22.3%22%20stop-color%3D%22%232a6be0%22/%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%236a35e0%22/%3E%3Cstop%20offset%3D%22.8%22%20stop-color%3D%22%23b532c6%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23e3354f%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg%20transform%3D%22translate%287%200%29%20skewX%28-12%29%22%20fill%3D%22url%28%23fag%29%22%3E%3Cpath%20d%3D%22M0%200H33.5L31.2%207H7V13H17V19.5H7V32H0Z%22/%3E%3Cpath%20d%3D%22M31.5%200H39.5L50%2032H42.6L40.6%2026H30.4L28.4%2032H21ZM35.5%2010.5L32.2%2020.5H38.8Z%22%20fill-rule%3D%22evenodd%22/%3E%3Crect%20class%3D%22pt%22%20x%3D%2253%22%20y%3D%2225%22%20width%3D%227%22%20height%3D%227%22/%3E%3C/g%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="preload" href="font/russo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="font/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<noscript><style>#pre{display:none!important}</style></noscript>
 <style>
+@font-face{font-family:"Russo One";src:url(font/russo.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Archivo;font-weight:400 700;src:url(font/archivo.woff2) format("woff2");font-display:swap}
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0b0b0c);
 --ink:light-dark(#0b0b0c,#f3f3f1);
@@ -33,7 +38,7 @@ h1,h2,h3{font-family:"Russo One",Impact,"Arial Black",sans-serif;font-weight:400
 h2{font-size:clamp(26px,3.6vw,40px)}
 button{font:inherit}
 :focus-visible{outline:3px solid var(--vio);outline-offset:2px}
-.pad{padding-left:max(1.6vw,16px);padding-right:max(1.6vw,16px)}
+.pad{padding-left:max(1.6vw,16px,env(safe-area-inset-left));padding-right:max(1.6vw,16px,env(safe-area-inset-right))}
 .sec{padding-top:clamp(52px,6.5vw,96px)}
 
 .bar{background:#0b0b0c;color:#fff;font-size:13px;font-weight:600;text-align:center;padding:7px 16px}
@@ -45,13 +50,12 @@ header{position:absolute;left:0;right:0;z-index:6;display:flex;align-items:cente
 .logo .mark .pt{transition:transform .5s cubic-bezier(.3,1.6,.5,1);transform-box:fill-box;transform-origin:center}
 header nav{display:flex;gap:22px}
 header nav a{font-size:14px;font-weight:600;text-decoration:none;text-transform:uppercase;padding:10px 0}
-header nav a:hover{text-decoration:underline;text-underline-offset:5px}
-@media(max-width:680px){header nav a:not(:last-child){display:none}}
+@media(hover:hover){header nav a:hover{text-decoration:underline;text-underline-offset:5px}}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 26px;border:1.5px solid currentColor;background:transparent;color:inherit;font-weight:700;font-size:14px;text-transform:uppercase;text-decoration:none;cursor:pointer;letter-spacing:.02em}
-.btn:hover{background:#fff;color:#0b0b0c;border-color:#fff}
+@media(hover:hover){.btn:hover{background:#fff;color:#0b0b0c;border-color:#fff}}
 .btn.dark{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.btn.dark:hover{background:var(--vio);border-color:var(--vio);color:#fff}
+@media(hover:hover){.btn.dark:hover{background:var(--vio);border-color:var(--vio);color:#fff}}
 
 /* hero: two panels */
 .split{display:grid;grid-template-columns:1fr 1fr}
@@ -60,13 +64,12 @@ header nav a:hover{text-decoration:underline;text-underline-offset:5px}
 .panel h1,.panel h2{font-size:clamp(28px,3.2vw,44px);margin-bottom:8px}
 .panel small{display:block;font-size:15px;font-weight:500;margin-bottom:22px;max-width:26ch}
 .me{background:#0b0b0c}
-.me .glow{position:absolute;right:-6%;bottom:-18%;width:min(80%,620px);aspect-ratio:1;border-radius:50%;background:conic-gradient(from 200deg,#16a7b6,#2a6be0,#6a35e0,#b532c6,#e3354f,#16a7b6);filter:blur(70px);opacity:.75}
+.me .glow{position:absolute;right:8%;bottom:-8%;width:min(80%,620px);aspect-ratio:1;border-radius:50%;background:conic-gradient(from 200deg,#16a7b6,#2a6be0,#6a35e0,#b532c6,#e3354f,#16a7b6);filter:blur(70px);opacity:.75}
 .me .ghost{position:absolute;left:-1%;top:14%;font-family:"Russo One",sans-serif;font-size:clamp(70px,11vw,170px);line-height:.86;text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.14);white-space:nowrap;pointer-events:none}
 .me img{position:absolute;right:4%;bottom:0;height:min(94%,480px);width:auto;max-width:none;z-index:1;filter:drop-shadow(0 18px 40px rgba(0,0,0,.5))}
 .me::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,11,12,.55),rgba(11,11,12,0) 50%);z-index:1}
 .work>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .work::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,.05) 70%);z-index:1}
-@media(max-width:820px){.split{grid-template-columns:1fr}.panel{height:clamp(440px,70vh,560px)}.panel .in{top:auto;bottom:28px;transform:none}.me img{right:50%;transform:translateX(50%);height:min(80%,420px)}.me .in{left:20px}}
 
 /* slider */
 .slider{position:relative;color:#fff;background:#111}
@@ -74,7 +77,7 @@ header nav a:hover{text-decoration:underline;text-underline-offset:5px}
 .slides::-webkit-scrollbar{display:none}
 .slide{flex:0 0 100%;position:relative;overflow:clip;height:clamp(440px,70vh,720px);scroll-snap-align:start}
 .slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.65),rgba(0,0,0,0) 60%)}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,.45) 38%,rgba(0,0,0,0) 72%),linear-gradient(90deg,rgba(0,0,0,.6),rgba(0,0,0,0) 65%)}
 .slide .in{position:absolute;z-index:1;left:max(3.4vw,20px);bottom:clamp(76px,12vh,120px);max-width:min(540px,88vw)}
 .slide h2{font-size:clamp(32px,4.4vw,58px)}
 .slide p{font-size:clamp(16px,1.5vw,19px);font-weight:500;margin:10px 0 22px}
@@ -94,7 +97,7 @@ header nav a:hover{text-decoration:underline;text-underline-offset:5px}
 .card[hidden]{display:none}
 .card .ph{position:relative;background:var(--tile);aspect-ratio:1;overflow:hidden}
 .card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
-.card:hover .ph img{transform:scale(1.06)}
+@media(hover:hover){.card:hover .ph img{transform:scale(1.06)}}
 .card .ph span.n{position:absolute;right:10px;bottom:6px;font-family:"Russo One",sans-serif;font-size:46px;line-height:1;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.45)}
 .card .tag{z-index:1}
 .card .tag{position:absolute;left:8px;top:8px;background:var(--bg);color:var(--ink);border:1px solid var(--ink);font-size:12px;font-weight:700;text-transform:uppercase;padding:3px 7px}
@@ -108,7 +111,7 @@ header nav a:hover{text-decoration:underline;text-underline-offset:5px}
 .track span{position:absolute;left:0;top:0;bottom:0;background:var(--ink);width:30%}
 .arr{display:flex;gap:4px}
 .arr button{width:44px;height:44px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}
-.arr button:hover:not(:disabled){background:var(--ink);color:var(--bg)}
+@media(hover:hover){.arr button:hover:not(:disabled){background:var(--ink);color:var(--bg)}}
 .arr button:disabled{opacity:.3;cursor:default}
 .row.drag{cursor:grabbing;scroll-snap-type:none}
 @media(hover:hover){.row{cursor:grab}}
@@ -128,7 +131,7 @@ header nav a:hover{text-decoration:underline;text-underline-offset:5px}
 .hit h2.t{margin-bottom:18px}
 .hit .box{position:relative;background:var(--grad);color:#fff;overflow:hidden;min-height:clamp(380px,40vw,520px)}
 .hit .box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(1.5) contrast(1.1);mix-blend-mode:multiply;opacity:.6}
-.hit .box div{position:relative;padding:clamp(24px,3.4vw,48px);max-width:560px}
+.hit .box>div{position:relative;padding:clamp(24px,3.4vw,48px);max-width:560px}
 .hit h3{font-size:clamp(24px,2.6vw,34px);margin-bottom:12px}
 .hit p{font-weight:500;margin:0 0 12px}
 .big3{display:flex;flex-wrap:wrap;gap:26px;margin-top:20px}
@@ -163,10 +166,10 @@ header nav a:hover{text-decoration:underline;text-underline-offset:5px}
 .contact p{color:#a3a3a0;max-width:46ch;margin:18px 0 0}
 .lines a,.lines div{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid #2d2d2e;text-decoration:none;font-size:clamp(17px,1.6vw,21px);font-weight:600}
 .lines small{color:#a3a3a0;font-weight:500;font-size:14px;align-self:center}
-.lines a:hover{color:#b9a3ff}
+@media(hover:hover){.lines a:hover{color:#b9a3ff}}
 .copy{margin-top:20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .copy .btn{background:#fff;color:#0b0b0c;border-color:#fff}
-.copy .btn:hover{background:var(--vio);border-color:var(--vio);color:#fff}
+@media(hover:hover){.copy .btn:hover{background:var(--vio);border-color:var(--vio);color:#fff}}
 #copied{font-size:14px;color:#3ddc84}
 @media(max-width:860px){.contact{grid-template-columns:1fr}}
 
@@ -179,7 +182,7 @@ footer .cols a{text-decoration:none;margin-right:18px}
 /* preloader */
 #pre{position:fixed;inset:0;z-index:100;background:#0b0b0c;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(20px,3vw,40px);transition:transform .9s cubic-bezier(.77,0,.18,1)}
 #pre .top{display:flex;justify-content:space-between;font-size:14px;font-weight:600;text-transform:uppercase}
-#pre .name{font-family:"Russo One",sans-serif;text-transform:uppercase;font-size:clamp(64px,16vw,250px);line-height:.85;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.25);position:relative;white-space:nowrap}
+#pre .name{font-family:"Russo One",sans-serif;text-transform:uppercase;font-size:clamp(40px,16vw,250px);line-height:.85;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.25);position:relative;white-space:nowrap}
 #pre .name span{position:absolute;inset:0;width:var(--p,0%);overflow:hidden;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:0;transition:width .25s}
 #pre .num{font-family:"Russo One",sans-serif;font-size:clamp(40px,6vw,90px);line-height:1;align-self:flex-end;font-variant-numeric:tabular-nums}
 
@@ -229,7 +232,7 @@ html.loading{overflow:hidden}
   .slide img,.work>img{animation:zoom linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
   @keyframes zoom{from{transform:scale(1.15)}to{transform:scale(1)}}
   .sec h2,.method h2,.steps div{animation:slide linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
-  @keyframes slide{from{transform:translateY(40px)}to{transform:none}}
+  @keyframes slide{from{transform:translateY(16px)}to{transform:none}}
   .marq{animation:tilt linear both;animation-timeline:view()}
   @keyframes tilt{from{transform:rotate(-2deg)}to{transform:rotate(1deg)}}
 }
@@ -245,19 +248,19 @@ body.hov #glow{width:640px;height:640px;margin:-320px 0 0 -320px}
 /* tilt + magnetic */
 .card{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 .card .ph::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.28),transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none}
-.card:hover .ph::after{opacity:1}
+@media(hover:hover){.card:hover .ph::after{opacity:1}}
 .btn,.arr button{will-change:transform}
 .steps div{transition:background .3s,transform .3s}
-.steps div:hover{background:#232325;transform:translateY(-6px)}
-.steps div:hover strong{animation:hue 2s linear infinite}
+@media(hover:hover){.steps div:hover{background:#232325;transform:translateY(-6px)}}
+@media(hover:hover){.steps div:hover strong{animation:hue 2s linear infinite}}
 @keyframes hue{to{filter:hue-rotate(360deg)}}
 /* reveal */
 .rv{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 .rv.on{opacity:1;transform:none}
 .chips span{transition:background .2s,color .2s,transform .2s}
-.chips span:hover{background:var(--ink);color:var(--bg);transform:translateY(-3px) rotate(-2deg)}
+@media(hover:hover){.chips span:hover{background:var(--ink);color:var(--bg);transform:translateY(-3px) rotate(-2deg)}}
 .path li{transition:padding .3s,background .3s}
-.path li:hover{padding-left:12px;background:linear-gradient(90deg,rgba(106,53,224,.12),transparent)}
+@media(hover:hover){.path li:hover{padding-left:12px;background:linear-gradient(90deg,rgba(106,53,224,.12),transparent)}}
 .scramble{display:inline-block}
 /* easter eggs */
 #toast{position:fixed;left:50%;bottom:28px;z-index:120;transform:translate(-50%,calc(100% + 40px));visibility:hidden;background:#0b0b0c;color:#fff;border:1.5px solid #fff;padding:12px 18px;font-weight:700;font-size:14px;text-transform:uppercase;transition:transform .45s cubic-bezier(.2,.7,.2,1),visibility .45s;max-width:90vw;text-align:center}
@@ -266,11 +269,10 @@ body.hov #glow{width:640px;height:640px;margin:-320px 0 0 -320px}
 html.party main,html.party footer,html.party header{animation:hue 3s linear infinite}
 footer .big .pc{transform-box:fill-box;transform-origin:center;transition:transform .9s cubic-bezier(.5,-0.3,.6,1.4)}
 .big.fall .pc{transform:translate(var(--x),var(--y)) rotate(var(--r))}
-footer .big:hover .pc:last-child{animation:pblink 1s steps(1) infinite}
+@media(hover:hover){footer .big:hover .pc:last-child{animation:pblink 1s steps(1) infinite}}
 footer .big{cursor:pointer;user-select:none}
-.logo:hover .mark g{transform:translate(9px,0) skewX(-22deg)}
-.logo:hover .mark .pt{transform:translateX(3px) scale(1.3) rotate(45deg)}
-@media(max-width:420px){.logo span{display:none}}
+@media(hover:hover){.logo:hover .mark g{transform:translate(9px,0) skewX(-22deg)}}
+@media(hover:hover){.logo:hover .mark .pt{transform:translateX(3px) scale(1.3) rotate(45deg)}}
 .secret{font-size:12px;color:var(--mute);opacity:.55}
 
 #pre .pbrand{display:flex;align-items:center;gap:12px}
@@ -282,6 +284,144 @@ footer .big{cursor:pointer;user-select:none}
 @keyframes pdot{from{transform:scale(0) rotate(90deg)}to{transform:none}}
 @keyframes pblink{50%{opacity:0}}
 @media(prefers-reduced-motion:reduce){#pre .pmark *{animation:none!important}}
+
+/* ---------- adattamento a tutti gli schermi ---------- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:clip;scroll-padding-top:72px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+a,button,.big,.me{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{text-wrap:balance}
+p{text-wrap:pretty}
+.tabs{scrollbar-width:none;margin-inline:-8px;gap:4px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{min-height:44px;padding:8px}
+.logo{min-height:44px}
+header nav a{padding:12px 0}
+.dots{bottom:22px}
+.dots button{height:44px}
+.demo a{display:inline-block;padding:10px 2px}
+footer .cols{align-items:center}
+footer .cols>span:first-child{display:flex;flex-wrap:wrap;gap:0 18px}
+footer .cols a{margin:0;padding:12px 0}
+.lines a,.lines div{flex-wrap:wrap;gap:2px 16px;overflow-wrap:anywhere}
+.card{flex-basis:clamp(260px,25vw,440px)}
+
+/* apertura: testo in basso, il viso resta libero */
+.panel{container-type:inline-size;height:clamp(500px,76vh,860px);height:clamp(500px,76svh,860px)}
+.panel .in{top:auto;bottom:clamp(24px,4vh,44px);transform:none;left:max(3.4vw,20px,env(safe-area-inset-left));right:20px}
+.me img{height:min(88%,540px);right:50%;translate:50% 0}
+.me .ghost{left:3cqw;top:clamp(78px,13%,110px);font-size:min(14.2cqw,190px)}
+.me::after{background:linear-gradient(0deg,rgba(11,11,12,.92),rgba(11,11,12,.55) 26%,rgba(11,11,12,0) 50%)}
+.work::after{background:linear-gradient(0deg,rgba(0,0,0,.8),rgba(0,0,0,.1) 50%,rgba(0,0,0,.35))}
+.panel small{max-width:34ch}
+@media(min-width:1500px) and (min-height:700px){
+  .panel .in{bottom:auto;top:50%;transform:translateY(-50%)}
+  .me img{right:3%;translate:none}
+  .me::after{background:linear-gradient(90deg,rgba(11,11,12,.6),rgba(11,11,12,0) 55%)}
+}
+@media(max-width:820px) and (orientation:portrait),(max-width:560px){
+  .split{grid-template-columns:1fr}
+  .panel{height:clamp(420px,62vh,640px);height:clamp(420px,62svh,640px)}
+  .panel.me{height:clamp(470px,82vh,760px);height:clamp(470px,82svh,760px)}
+  .panel h1,.panel h2{font-size:clamp(28px,8.4vw,52px)}
+}
+
+@media(max-width:820px) and (orientation:portrait),(max-width:560px){.me .glow{right:auto;left:8%;bottom:16%;width:84%;filter:blur(54px)}}
+/* menu del telefono */
+.mbtn{display:none;width:48px;height:48px;margin-right:-10px;padding:0;border:0;background:none;color:inherit;cursor:pointer;position:relative}
+.mbtn::before,.mbtn::after{content:"";position:absolute;left:11px;right:11px;height:3px;background:currentColor}
+.mbtn::before{top:18px}.mbtn::after{top:27px}
+@media(max-width:760px){header nav{display:none}.mbtn{display:block}}
+#menu{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:0;background:#0b0b0c;color:#fff;overflow-y:auto;overscroll-behavior:contain}
+#menu[open]{display:flex;flex-direction:column}
+#menu::backdrop{background:#0b0b0c}
+#menu .mt{display:flex;align-items:center;justify-content:space-between;padding-top:max(14px,env(safe-area-inset-top))}
+#menu .mt svg{height:28px;width:auto;overflow:visible}
+#menu .mbtn{display:block}
+#menu .mbtn::before{top:22px;transform:rotate(45deg)}#menu .mbtn::after{top:22px;transform:rotate(-45deg)}
+#menu nav{display:flex;flex-direction:column;margin-block:auto;padding-block:20px}
+#menu nav a{font-family:"Russo One",sans-serif;text-transform:uppercase;text-decoration:none;font-size:clamp(30px,min(11vw,9vh),60px);line-height:1.1;padding:clamp(8px,1.8vh,16px) 0;border-bottom:1px solid #2d2d2e}
+#menu nav a:active{color:#b9a3ff}
+#menu .mf{padding-top:12px;padding-bottom:max(18px,env(safe-area-inset-bottom));font-weight:600;display:flex;flex-wrap:wrap;gap:0 24px}
+#menu .mf a{padding:12px 0;text-decoration:none;overflow-wrap:anywhere}
+html.menu{overflow:hidden}
+@media(prefers-reduced-motion:no-preference){
+  #menu[open]{animation:mopen .45s cubic-bezier(.7,0,.2,1)}
+  #menu[open] nav a{animation:up .55s cubic-bezier(.2,.7,.2,1) both}
+  #menu[open] nav a:nth-child(1){animation-delay:.14s}#menu[open] nav a:nth-child(2){animation-delay:.2s}#menu[open] nav a:nth-child(3){animation-delay:.26s}#menu[open] nav a:nth-child(4){animation-delay:.32s}
+}
+@keyframes mopen{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+
+/* la barra torna quando si risale la pagina */
+header.fix{position:fixed;top:0;z-index:40;background:#0b0b0c;padding-top:max(6px,env(safe-area-inset-top));padding-bottom:6px;transform:translateY(-105%)}
+header.fix.ready{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+header.fix.show,header.fix:focus-within{transform:none}
+
+@media(max-width:760px){
+  .bar{font-size:12.5px;text-wrap:balance}
+  .slide{height:clamp(420px,72vh,640px);height:clamp(420px,72svh,640px)}
+  .slide::after{background:linear-gradient(0deg,rgba(0,0,0,.88),rgba(0,0,0,.5) 42%,rgba(0,0,0,.05) 75%)}
+  .slide .in{bottom:80px;right:20px;max-width:none}
+  .slide h2{font-size:clamp(30px,9vw,52px)}
+  .card{flex-basis:min(78vw,320px)}
+  .card p{min-height:0}
+  .steps{grid-template-columns:1fr}
+  .steps div{min-height:0;display:grid;grid-template-columns:74px minmax(0,1fr);gap:0 14px;padding:20px 18px}
+  .steps strong{font-size:44px;grid-row:span 2;margin:0}
+  .steps h3{margin:0 0 6px}
+  .hit .box{min-height:0}
+  .big3{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:20px}
+  .path li{grid-template-columns:minmax(0,92px) minmax(0,1fr);gap:2px 14px}
+  .contact h2{font-size:clamp(34px,11.5vw,72px)}
+  .copy .btn{width:100%}
+  footer .big svg{height:auto;width:min(74vw,360px)}
+  footer .cols{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:340px){
+  .steps div{grid-template-columns:1fr;gap:10px}
+  .steps strong{grid-row:auto}
+  .logo{font-size:16px}
+  .panel .in{bottom:18px}
+  .panel small{margin-bottom:14px}
+  .hit h3{font-size:21px}
+  .path li{grid-template-columns:1fr}.path time{grid-row:auto}
+}
+/* tablet */
+@media(min-width:761px) and (max-width:1100px){
+  .card{flex-basis:clamp(250px,34vw,340px)}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps div{min-height:200px}
+}
+/* telefono in orizzontale e finestre basse */
+@media(max-height:500px) and (orientation:landscape){
+  .panel{height:max(300px,92vh);height:max(300px,92svh)}
+  .me img{height:92%;right:-17%;translate:none}
+  .me::after{background:linear-gradient(90deg,rgba(11,11,12,.85),rgba(11,11,12,0) 62%)}
+  .me .ghost{display:none}
+  .panel .in{bottom:18px;max-width:200px}
+  .panel h1,.panel h2{font-size:26px}
+  .panel small{margin-bottom:12px;max-width:19ch}
+  .slide{height:max(300px,92vh);height:max(300px,92svh)}
+  .slide .in{bottom:62px}
+  .slide h2{font-size:32px}
+  .slide p{margin:6px 0 12px;max-width:46ch}
+  .dots{bottom:8px}
+  #menu nav{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;width:auto}
+}
+/* monitor molto grandi */
+@media(min-width:1900px){
+  body{font-size:18px}
+  header nav a,.panel small,.steps p,.card p{font-size:17px}
+  .panel h1,.panel h2{font-size:60px}
+  h2{font-size:52px}
+  .steps div{min-height:320px;padding:32px}
+  .steps h3{font-size:26px}
+  .path b{font-size:20px}.path span,.path time,.chips span{font-size:16px}
+}
+@media(hover:none){.secret{display:none}.row{scroll-snap-type:x mandatory;scroll-padding-left:16px}}
+/* browser meno recenti */
+@supports not (color:light-dark(#fff,#000)){
+  :root{--bg:#0b0b0c;--ink:#f3f3f1;--mute:#a3a3a0;--tile:#19191a;--line:#2d2d2e}
+}
 </style>
 </head>
 <body>
@@ -299,17 +439,24 @@ footer .big{cursor:pointer;user-select:none}
     <a href="#chi-sono">Chi sono</a>
     <a href="#contatti">Contatti</a>
   </nav>
+  <button class="mbtn" type="button" id="mopen" aria-label="Apri il menu" aria-haspopup="dialog"></button>
 </header>
+
+<dialog id="menu" aria-label="Menu">
+  <div class="mt pad"><svg viewBox="0 0 64 32" aria-hidden="true"><defs><linearGradient id="fag4" x1="0" y1="0" x2="64" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#16a7b6"/><stop offset=".3" stop-color="#2a6be0"/><stop offset=".55" stop-color="#6a35e0"/><stop offset=".8" stop-color="#b532c6"/><stop offset="1" stop-color="#e3354f"/></linearGradient></defs><g transform="translate(7 0) skewX(-12)" fill="url(#fag4)"><path d="M0 0H33.5L31.2 7H7V13H17V19.5H7V32H0Z"/><path d="M31.5 0H39.5L50 32H42.6L40.6 26H30.4L28.4 32H21ZM35.5 10.5L32.2 20.5H38.8Z" fill-rule="evenodd"/><rect class="pt" x="53" y="25" width="7" height="7"/></g></svg><button class="mbtn" type="button" id="mclose" aria-label="Chiudi il menu"></button></div>
+  <nav class="pad" aria-label="Menu del telefono"><a href="#servizi">Servizi</a><a href="#metodo">Metodo</a><a href="#chi-sono">Chi sono</a><a href="#contatti">Contatti</a></nav>
+  <div class="mf pad"><a href="mailto:alvianifrancesco@gmail.com">alvianifrancesco@gmail.com</a><a href="https://www.instagram.com/alvioh/" target="_blank" rel="noopener">@alvioh</a></div>
+</dialog>
 
 <main id="top">
 <section class="split">
   <div class="panel me">
     <div class="glow"></div><div class="ghost" aria-hidden="true">Web<br>developer</div>
-    <img src="img/foto-cut.png" alt="Ritratto di Francesco Alviani in giacca e cravatta">
+    <img src="img/francesco.webp" width="400" height="400" fetchpriority="high" alt="Ritratto di Francesco Alviani in giacca e cravatta">
     <div class="in"><h1>Francesco Alviani.</h1><small>Web developer. Siti vetrina ed e-commerce.</small><a class="btn" href="#chi-sono">Chi sono</a></div>
   </div>
   <div class="panel work">
-    <img src="img/plastic.png" alt="Homepage di PLASTIC: gruccia, giradischi e poltrona in pelle in una stanza scura">
+    <img src="img/plastic-1672.webp" srcset="img/plastic-900.webp 900w, img/plastic-1300.webp 1300w, img/plastic-1672.webp 1672w" sizes="max(50vw, 130vh)" alt="Homepage di PLASTIC: gruccia, giradischi e poltrona in pelle in una stanza scura">
     <div class="in"><h2>PLASTIC.</h2><small>E-commerce di abbigliamento, 2026.</small><a class="btn" href="https://plasticclothing.it" target="_blank" rel="noopener">Visita il sito</a></div>
   </div>
 </section>
@@ -317,15 +464,15 @@ footer .big{cursor:pointer;user-select:none}
 <section class="slider" aria-label="Servizi in evidenza">
   <div class="slides" id="slides">
     <article class="slide">
-      <img src="img/scrivania.jpg" alt="Postazione di lavoro con monitor su una scrivania di legno" loading="lazy">
+      <img src="img/scrivania-2000.webp" srcset="img/scrivania-900.webp 900w, img/scrivania-1400.webp 1400w, img/scrivania-2000.webp 2000w" sizes="max(100vw, 125vh)" alt="Postazione di lavoro con monitor su una scrivania di legno" loading="lazy">
       <div class="in"><h2>Il tuo sito vetrina.</h2><p>Poche pagine fatte bene per farti trovare su Google e farti scegliere dai clienti.</p><a class="btn" href="#servizi" data-cat="Siti">Scopri di più</a></div>
     </article>
     <article class="slide">
-      <img src="img/pacchi.jpg" alt="Una scatola di cartone pronta per la spedizione" loading="lazy">
+      <img src="img/pacchi-2000.webp" srcset="img/pacchi-900.webp 900w, img/pacchi-1400.webp 1400w, img/pacchi-2000.webp 2000w" sizes="max(100vw, 125vh)" alt="Una scatola di cartone pronta per la spedizione" loading="lazy">
       <div class="in"><h2>Vendi online.</h2><p>Catalogo, carrello e pagamenti: un negozio online che puoi gestire da solo.</p><a class="btn" href="#servizi" data-cat="Negozi online">Scopri di più</a></div>
     </article>
     <article class="slide">
-      <img src="img/schermo.jpg" alt="Un portatile con lo schermo pieno di colori" loading="lazy">
+      <img src="img/schermo-2000.webp" srcset="img/schermo-900.webp 900w, img/schermo-1400.webp 1400w, img/schermo-2000.webp 2000w" sizes="max(100vw, 125vh)" alt="Un portatile con lo schermo pieno di colori" loading="lazy">
       <div class="in"><h2>Rinnova il tuo sito.</h2><p>Un sito vecchio o lento fa scappare i clienti. Lo rifaccio da capo, veloce e leggibile dal telefono.</p><a class="btn" href="#servizi" data-cat="Extra">Scopri di più</a></div>
     </article>
   </div>
@@ -347,13 +494,13 @@ footer .big{cursor:pointer;user-select:none}
     </div>
   </div>
   <div class="row pad" id="row">
-    <article class="card" data-c="Siti"><div class="ph"><span class="tag">Il più richiesto</span><img src="img/sv-vetrina.jpg" alt="Una negoziante mostra un tablet a una cliente" loading="lazy"><span class="n">01</span></div><div class="meta"><small>Sito</small><h3>SITO VETRINA</h3><p>Da 3 a 6 pagine per presentare la tua attività, con contatti e mappa.</p><b>Preventivo gratuito</b></div></article>
-    <article class="card" data-c="Siti"><div class="ph"><img src="img/sv-landing.jpg" alt="Uno smartphone con una pagina a schermo intero" loading="lazy"><span class="n">02</span></div><div class="meta"><small>Sito</small><h3>LANDING PAGE</h3><p>Una pagina sola per un evento, un prodotto o una promozione.</p><b>Preventivo gratuito</b></div></article>
-    <article class="card" data-c="Negozi online"><div class="ph"><span class="tag">Vendi online</span><img src="img/sv-ecommerce.jpg" alt="Una persona fa acquisti online dal telefono" loading="lazy"><span class="n">03</span></div><div class="meta"><small>Negozio online</small><h3>E-COMMERCE</h3><p>Catalogo prodotti, carrello, pagamenti e spedizioni.</p><b>Preventivo gratuito</b></div></article>
-    <article class="card" data-c="Negozi online"><div class="ph"><img src="img/sv-prodotti.jpg" alt="Un piccolo set fotografico con luce e macchina fotografica" loading="lazy"><span class="n">04</span></div><div class="meta"><small>Negozio online</small><h3>SCHEDE PRODOTTO</h3><p>Caricamento di prodotti, foto e varianti nel tuo negozio.</p><b>Preventivo gratuito</b></div></article>
-    <article class="card" data-c="Extra"><div class="ph"><img src="img/sv-restyling.jpg" alt="Un vecchio computer Macintosh" loading="lazy"><span class="n">05</span></div><div class="meta"><small>Extra</small><h3>RESTYLING</h3><p>Il tuo sito è vecchio o non si vede bene dal telefono? Lo rifaccio.</p><b>Preventivo gratuito</b></div></article>
-    <article class="card" data-c="Extra"><div class="ph"><span class="tag">Ogni mese</span><img src="img/sv-manutenzione.jpg" alt="Un armadio di server con le luci accese" loading="lazy"><span class="n">06</span></div><div class="meta"><small>Extra</small><h3>MANUTENZIONE</h3><p>Aggiornamenti, backup, sicurezza e piccole modifiche.</p><b>Canone mensile</b></div></article>
-    <article class="card" data-c="Extra"><div class="ph"><img src="img/sv-google.jpg" alt="Uno smartphone aperto sulla ricerca di Google" loading="lazy"><span class="n">07</span></div><div class="meta"><small>Extra</small><h3>GOOGLE E SOCIAL</h3><p>Scheda Google, basi di SEO e collegamento ai tuoi profili.</p><b>Preventivo gratuito</b></div></article>
+    <article class="card" data-c="Siti"><div class="ph"><span class="tag">Il più richiesto</span><img src="img/sv-vetrina-1200.webp" srcset="img/sv-vetrina-480.webp 480w, img/sv-vetrina-800.webp 800w, img/sv-vetrina-1200.webp 1200w" sizes="(max-width: 600px) 78vw, 26vw" alt="Una negoziante mostra un tablet a una cliente" loading="lazy"><span class="n">01</span></div><div class="meta"><small>Sito</small><h3>SITO VETRINA</h3><p>Da 3 a 6 pagine per presentare la tua attività, con contatti e mappa.</p><b>Preventivo gratuito</b></div></article>
+    <article class="card" data-c="Siti"><div class="ph"><img src="img/sv-landing-1200.webp" srcset="img/sv-landing-480.webp 480w, img/sv-landing-800.webp 800w, img/sv-landing-1200.webp 1200w" sizes="(max-width: 600px) 78vw, 26vw" alt="Uno smartphone con una pagina a schermo intero" loading="lazy"><span class="n">02</span></div><div class="meta"><small>Sito</small><h3>LANDING PAGE</h3><p>Una pagina sola per un evento, un prodotto o una promozione.</p><b>Preventivo gratuito</b></div></article>
+    <article class="card" data-c="Negozi online"><div class="ph"><span class="tag">Vendi online</span><img src="img/sv-ecommerce-1200.webp" srcset="img/sv-ecommerce-480.webp 480w, img/sv-ecommerce-800.webp 800w, img/sv-ecommerce-1200.webp 1200w" sizes="(max-width: 600px) 78vw, 26vw" alt="Una persona fa acquisti online dal telefono" loading="lazy"><span class="n">03</span></div><div class="meta"><small>Negozio online</small><h3>E-COMMERCE</h3><p>Catalogo prodotti, carrello, pagamenti e spedizioni.</p><b>Preventivo gratuito</b></div></article>
+    <article class="card" data-c="Negozi online"><div class="ph"><img src="img/sv-prodotti-1200.webp" srcset="img/sv-prodotti-480.webp 480w, img/sv-prodotti-800.webp 800w, img/sv-prodotti-1200.webp 1200w" sizes="(max-width: 600px) 78vw, 26vw" alt="Un piccolo set fotografico con luce e macchina fotografica" loading="lazy"><span class="n">04</span></div><div class="meta"><small>Negozio online</small><h3>SCHEDE PRODOTTO</h3><p>Caricamento di prodotti, foto e varianti nel tuo negozio.</p><b>Preventivo gratuito</b></div></article>
+    <article class="card" data-c="Extra"><div class="ph"><img src="img/sv-restyling-1200.webp" srcset="img/sv-restyling-480.webp 480w, img/sv-restyling-800.webp 800w, img/sv-restyling-1200.webp 1200w" sizes="(max-width: 600px) 78vw, 26vw" alt="Un vecchio computer Macintosh" loading="lazy"><span class="n">05</span></div><div class="meta"><small>Extra</small><h3>RESTYLING</h3><p>Il tuo sito è vecchio o non si vede bene dal telefono? Lo rifaccio.</p><b>Preventivo gratuito</b></div></article>
+    <article class="card" data-c="Extra"><div class="ph"><span class="tag">Ogni mese</span><img src="img/sv-manutenzione-1200.webp" srcset="img/sv-manutenzione-480.webp 480w, img/sv-manutenzione-800.webp 800w, img/sv-manutenzione-1200.webp 1200w" sizes="(max-width: 600px) 78vw, 26vw" alt="Un armadio di server con le luci accese" loading="lazy"><span class="n">06</span></div><div class="meta"><small>Extra</small><h3>MANUTENZIONE</h3><p>Aggiornamenti, backup, sicurezza e piccole modifiche.</p><b>Canone mensile</b></div></article>
+    <article class="card" data-c="Extra"><div class="ph"><img src="img/sv-google-1200.webp" srcset="img/sv-google-480.webp 480w, img/sv-google-800.webp 800w, img/sv-google-1200.webp 1200w" sizes="(max-width: 600px) 78vw, 26vw" alt="Uno smartphone aperto sulla ricerca di Google" loading="lazy"><span class="n">07</span></div><div class="meta"><small>Extra</small><h3>GOOGLE E SOCIAL</h3><p>Scheda Google, basi di SEO e collegamento ai tuoi profili.</p><b>Preventivo gratuito</b></div></article>
   </div>
   <div class="nav pad">
     <div class="track"><span id="bar"></span></div>
@@ -374,7 +521,7 @@ footer .big{cursor:pointer;user-select:none}
 <section class="hit sec pad" aria-label="eSports">
   <h2 class="t">Dal pad al codice.</h2>
   <div class="box">
-    <img src="img/notte.jpg" alt="" loading="lazy">
+    <img src="img/notte-2000.webp" srcset="img/notte-900.webp 900w, img/notte-1400.webp 1400w, img/notte-2000.webp 2000w" sizes="100vw" alt="" loading="lazy">
     <div>
       <h3>Ex giocatore eSports professionista.</h3>
       <p>Nella stagione 2020/21 ho giocato nella eSerie A con la U.C. Sampdoria. Da lì mi sono rimaste tre abitudini: allenarmi ogni giorno, lavorare in squadra e restare lucido sotto pressione.</p>
@@ -452,6 +599,23 @@ const stopAuto=()=>clearInterval(auto);
 dots.forEach((b,i)=>b.addEventListener('click',()=>{stopAuto();go(i)}));
 slides.addEventListener('scroll',()=>{const i=cur();dots.forEach((b,j)=>b.setAttribute('aria-current',i==j))},{passive:true});
 slides.addEventListener('pointerdown',stopAuto);
+let at=0,sw=slides.clientWidth;
+slides.addEventListener('scroll',()=>{if(slides.clientWidth==sw)at=cur()},{passive:true});
+new ResizeObserver(()=>{if(slides.clientWidth!=sw){sw=slides.clientWidth;slides.scrollTo({left:at*sw,behavior:'instant'})}}).observe(slides);
+
+// menu del telefono
+const menu=document.getElementById('menu'),doc=document.documentElement;
+document.getElementById('mopen').addEventListener('click',()=>{menu.showModal();doc.classList.add('menu')});
+document.getElementById('mclose').addEventListener('click',()=>menu.close());
+menu.addEventListener('close',()=>doc.classList.remove('menu'));
+menu.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{doc.classList.remove('menu');menu.close()}));
+matchMedia('(min-width:761px)').addEventListener('change',e=>{if(e.matches&&menu.open)menu.close()});
+// barra che ricompare risalendo
+const head=document.querySelector('header');let ly=scrollY;
+addEventListener('scroll',()=>{const y=scrollY,d=y-ly;
+  if(y<80)head.classList.remove('fix','ready','show');
+  else if(y>600&&!head.classList.contains('fix')){head.classList.add('fix');requestAnimationFrame(()=>requestAnimationFrame(()=>head.classList.add('ready')))}
+  if(Math.abs(d)>6){head.classList.toggle('show',d<0&&head.classList.contains('fix'));ly=y}},{passive:true});
 
 const row=document.getElementById('row'),bar=document.getElementById('bar'),prev=document.getElementById('prev'),next=document.getElementById('next'),tabs=[...document.querySelectorAll('#tabs button')];
 const upd=()=>{const max=row.scrollWidth-row.clientWidth,w=Math.min(1,row.clientWidth/row.scrollWidth);bar.style.width=(w*100)+'%';bar.style.left=(max>0?row.scrollLeft/max*(1-w)*100:0)+'%';prev.disabled=row.scrollLeft<=2;next.disabled=row.scrollLeft>=max-2};
@@ -486,7 +650,7 @@ document.getElementById('copy').addEventListener('click',async()=>{
 {
 const pre=document.getElementById('pre'),num=document.getElementById('pnum'),root=document.documentElement;
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const imgs=[...document.querySelectorAll('.split img,.slide:first-child img')];
+const imgs=[...document.querySelectorAll('.split img')];
 let done=0,shown=0,target=0,fin=false;const total=imgs.length+1;
 const tick=()=>{done++;target=done/total*100};
 imgs.forEach(i=>{if(i.complete)tick();else{i.addEventListener('load',tick,{once:true});i.addEventListener('error',tick,{once:true})}});
@@ -499,7 +663,7 @@ const end=()=>{if(fin)return;fin=true;num.textContent='100';pre.style.setPropert
     pre.addEventListener('click',()=>{clearTimeout(a);clearTimeout(b);show();pre.remove()})},250)};
 const loop=t=>{if(fin)return;const minT=rm?0:1400,cap=Math.min(100,(t-t0)/minT*100);shown+=(Math.min(target,cap)-shown)*.12;if(target>=100&&cap>=100&&shown>99)shown=100;num.textContent=String(Math.round(shown)).padStart(3,'0');pre.style.setProperty('--p',shown+'%');if(shown>=100)end();else requestAnimationFrame(loop)};
 requestAnimationFrame(loop);
-setTimeout(end,5000);
+setTimeout(end,3500);
 }
 
 {
@@ -565,7 +729,7 @@ big.addEventListener('click',()=>{if(big.classList.toggle('fall')){big.querySele
 // 3. logo clicked 5 times
 let lc=0,lt;document.querySelector('.logo').addEventListener('click',e=>{lc++;clearTimeout(lt);lt=setTimeout(()=>lc=0,1500);if(lc==5){lc=0;burst(e.clientX,e.clientY,160);say('Hai trovato un segreto. Ce ne sono altri tre')}});
 // 4. double-click on the portrait
-document.querySelector('.me img').addEventListener('dblclick',e=>{burst(e.clientX,e.clientY,120);say('Ciao! Sono Francesco 👋')});
+let tap=0;document.querySelector('.me').addEventListener('click',e=>{if(e.target.closest('a'))return;const n=Date.now();if(n-tap<400){tap=0;burst(e.clientX,e.clientY,120);say('Ciao! Sono Francesco 👋')}else tap=n});
 // 5. inactive tab
 const t0=document.title;document.addEventListener('visibilitychange',()=>document.title=document.hidden?'Torna qui, ti aspetto 👀':t0);
 console.log('%cCiao, curioso! 👀','font:700 20px sans-serif;color:#b532c6');console.log('Prova: ↑↑↓↓←→←→ B A sul sito, oppure scrivi "sito" o "gg". Ti piace come è fatto? alvianifrancesco@gmail.com');

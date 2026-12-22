@@ -104,7 +104,7 @@ header nav a{font-size:0.875rem;font-weight:600;text-decoration:none;text-transf
 .tabs button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
 .row{display:flex;gap:4px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}
 .row::-webkit-scrollbar{display:none}
-.card{flex:0 0 clamp(260px,25vw,370px);scroll-snap-align:start}
+.card{position:relative;flex:0 0 clamp(260px,25vw,370px);scroll-snap-align:start}
 .card[hidden]{display:none}
 .card .ph{position:relative;background:var(--tile);aspect-ratio:1;overflow:hidden}
 .card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
@@ -112,6 +112,7 @@ header nav a{font-size:0.875rem;font-weight:600;text-decoration:none;text-transf
 .card .ph span.n{position:absolute;right:10px;bottom:6px;font-family:"Russo One",sans-serif;font-size:2.875rem;line-height:1;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.45)}
 .card .tag{z-index:1}
 .card .tag{position:absolute;left:8px;top:8px;background:var(--bg);color:var(--ink);border:1px solid var(--ink);font-size:0.75rem;font-weight:700;text-transform:uppercase;padding:3px 7px}
+.card h3 a{text-underline-offset:3px}.card h3 a::after{content:"";position:absolute;inset:0;z-index:2}.card h3 a:focus-visible{outline:none}.card:has(h3 a:focus-visible){outline:3px solid var(--ink);outline-offset:-3px}
 .card .meta{padding:12px 8px 4px}
 .card small{display:block;color:var(--mute);font-size:0.8125rem}
 .card h3{font-family:Archivo,sans-serif;font-weight:600;font-size:1rem;margin:2px 0 4px}
@@ -622,15 +623,15 @@ html.hc .bar i{outline:1px solid #fff}
   <div class="slides" id="slides">
     <article class="slide">
       <img src="img/scrivania-2000.webp" srcset="img/scrivania-900.webp 900w, img/scrivania-1400.webp 1400w, img/scrivania-2000.webp 2000w" sizes="max(100vw, 125vh)" width="2000" height="1202" alt="Postazione di lavoro con monitor su una scrivania di legno" loading="lazy">
-      <div class="in"><h2>Un sito all'altezza del tuo lavoro.</h2><p>Chi ti cerca online ti giudica in pochi secondi. Progetto siti che spiegano subito chi sei e perché sceglierti.</p><a class="btn" href="#servizi" data-cat="Siti">Scopri di più<span class="vh"> sui siti su misura</span></a></div>
+      <div class="in"><h2>Un sito all'altezza del tuo lavoro.</h2><p>Chi ti cerca online ti giudica in pochi secondi. Progetto siti che spiegano subito chi sei e perché sceglierti.</p><a class="btn" href="siti-vetrina.html">Scopri di più<span class="vh"> sui siti su misura</span></a></div>
     </article>
     <article class="slide">
       <img src="img/pacchi-2000.webp" srcset="img/pacchi-900.webp 900w, img/pacchi-1400.webp 1400w, img/pacchi-2000.webp 2000w" sizes="max(100vw, 125vh)" width="2000" height="1333" alt="Una scatola di cartone pronta per la spedizione" loading="lazy">
-      <div class="in"><h2>Il tuo negozio, sempre aperto.</h2><p>E-commerce completi di catalogo, pagamenti e spedizioni, costruiti perché tu possa gestirli in autonomia.</p><a class="btn" href="#servizi" data-cat="Negozi online">Scopri di più<span class="vh"> sui negozi online</span></a></div>
+      <div class="in"><h2>Il tuo negozio, sempre aperto.</h2><p>E-commerce completi di catalogo, pagamenti e spedizioni, costruiti perché tu possa gestirli in autonomia.</p><a class="btn" href="e-commerce.html">Scopri di più<span class="vh"> sui negozi online</span></a></div>
     </article>
     <article class="slide">
       <img src="img/schermo-2000.webp" srcset="img/schermo-900.webp 900w, img/schermo-1400.webp 1400w, img/schermo-2000.webp 2000w" sizes="max(100vw, 125vh)" width="2000" height="1338" alt="Un portatile con lo schermo pieno di colori" loading="lazy">
-      <div class="in"><h2>Il tuo sito merita di più.</h2><p>Riprogetto siti lenti o superati: design attuale, caricamento rapido e lettura perfetta da ogni telefono.</p><a class="btn" href="#servizi" data-cat="Extra">Scopri di più<span class="vh"> sul restyling</span></a></div>
+      <div class="in"><h2>Il tuo sito merita di più.</h2><p>Riprogetto siti lenti o superati: design attuale, caricamento rapido e lettura perfetta da ogni telefono.</p><a class="btn" href="restyling.html">Scopri di più<span class="vh"> sul restyling</span></a></div>
     </article>
   </div>
   <div class="dots" id="dots">
@@ -653,11 +654,11 @@ html.hc .bar i{outline:1px solid #fff}
   </div>
   <p class="vh" role="status" id="rst"></p>
   <div class="row pad" id="row" role="region" aria-label="Elenco dei servizi">
-    <article class="card" data-c="Siti"><div class="ph"><span class="tag">Per la tua attività</span><img src="img/sv-vetrina-1200.webp" srcset="img/sv-vetrina-480.webp 480w, img/sv-vetrina-800.webp 800w, img/sv-vetrina-1200.webp 1200w" sizes="(max-width: 600px) 78vw, 26vw" width="1200" height="1200" alt="Una negoziante mostra un tablet a una cliente" loading="lazy"><span class="n" aria-hidden="true">01</span></div><div class="meta"><small>Sito</small><h3>Sito vetrina</h3><p>La tua attività presentata con cura, da 3 a 6 pagine: servizi, contatti e mappa.</p><b>Preventivo gratuito</b></div></article>
+    <article class="card" data-c="Siti"><div class="ph"><span class="tag">Per la tua attività</span><img src="img/sv-vetrina-1200.webp" srcset="img/sv-vetrina-480.webp 480w, img/sv-vetrina-800.webp 800w, img/sv-vetrina-1200.webp 1200w" sizes="(max-width: 600px) 78vw, 26vw" width="1200" height="1200" alt="Una negoziante mostra un tablet a una cliente" loading="lazy"><span class="n" aria-hidden="true">01</span></div><div class="meta"><small>Sito</small><h3><a href="siti-vetrina.html" draggable="false">Sito vetrina</a></h3><p>La tua attività presentata con cura, da 3 a 6 pagine: servizi, contatti e mappa.</p><b>Preventivo gratuito</b></div></article>
     <article class="card" data-c="Siti"><div class="ph"><img src="img/sv-landing-1200.webp" srcset="img/sv-landing-480.webp 480w, img/sv-landing-800.webp 800w, img/sv-landing-1200.webp 1200w" sizes="(max-width: 600px) 78vw, 26vw" width="1200" height="1200" alt="Uno smartphone con una pagina a schermo intero" loading="lazy"><span class="n" aria-hidden="true">02</span></div><div class="meta"><small>Sito</small><h3>Landing page</h3><p>Una pagina con un solo obiettivo: far conoscere un prodotto, un evento o un'offerta.</p><b>Preventivo gratuito</b></div></article>
-    <article class="card" data-c="Negozi online"><div class="ph"><span class="tag">Vendi online</span><img src="img/sv-ecommerce-1200.webp" srcset="img/sv-ecommerce-480.webp 480w, img/sv-ecommerce-800.webp 800w, img/sv-ecommerce-1200.webp 1200w" sizes="(max-width: 600px) 78vw, 26vw" width="1200" height="1200" alt="Una persona fa acquisti online dal telefono" loading="lazy"><span class="n" aria-hidden="true">03</span></div><div class="meta"><small>Negozio online</small><h3>E-commerce</h3><p>Un negozio online completo: catalogo, carrello, pagamenti e spedizioni.</p><b>Preventivo gratuito</b></div></article>
+    <article class="card" data-c="Negozi online"><div class="ph"><span class="tag">Vendi online</span><img src="img/sv-ecommerce-1200.webp" srcset="img/sv-ecommerce-480.webp 480w, img/sv-ecommerce-800.webp 800w, img/sv-ecommerce-1200.webp 1200w" sizes="(max-width: 600px) 78vw, 26vw" width="1200" height="1200" alt="Una persona fa acquisti online dal telefono" loading="lazy"><span class="n" aria-hidden="true">03</span></div><div class="meta"><small>Negozio online</small><h3><a href="e-commerce.html" draggable="false">E-commerce</a></h3><p>Un negozio online completo: catalogo, carrello, pagamenti e spedizioni.</p><b>Preventivo gratuito</b></div></article>
     <article class="card" data-c="Negozi online"><div class="ph"><img src="img/sv-prodotti-1200.webp" srcset="img/sv-prodotti-480.webp 480w, img/sv-prodotti-800.webp 800w, img/sv-prodotti-1200.webp 1200w" sizes="(max-width: 600px) 78vw, 26vw" width="1200" height="1200" alt="Un piccolo set fotografico con luce e macchina fotografica" loading="lazy"><span class="n" aria-hidden="true">04</span></div><div class="meta"><small>Negozio online</small><h3>Schede prodotto</h3><p>Prodotti, foto e varianti ordinati e descritti con chiarezza, pronti per la vendita.</p><b>Preventivo gratuito</b></div></article>
-    <article class="card" data-c="Extra"><div class="ph"><img src="img/sv-restyling-1200.webp" srcset="img/sv-restyling-480.webp 480w, img/sv-restyling-800.webp 800w, img/sv-restyling-1200.webp 1200w" sizes="(max-width: 600px) 78vw, 26vw" width="1200" height="1200" alt="Un vecchio computer Macintosh" loading="lazy"><span class="n" aria-hidden="true">05</span></div><div class="meta"><small>Extra</small><h3>Restyling</h3><p>Riprogetto il tuo sito attuale: grafica, velocità e lettura da telefono.</p><b>Preventivo gratuito</b></div></article>
+    <article class="card" data-c="Extra"><div class="ph"><img src="img/sv-restyling-1200.webp" srcset="img/sv-restyling-480.webp 480w, img/sv-restyling-800.webp 800w, img/sv-restyling-1200.webp 1200w" sizes="(max-width: 600px) 78vw, 26vw" width="1200" height="1200" alt="Un vecchio computer Macintosh" loading="lazy"><span class="n" aria-hidden="true">05</span></div><div class="meta"><small>Extra</small><h3><a href="restyling.html" draggable="false">Restyling</a></h3><p>Riprogetto il tuo sito attuale: grafica, velocità e lettura da telefono.</p><b>Preventivo gratuito</b></div></article>
     <article class="card" data-c="Extra"><div class="ph"><span class="tag">Ogni mese</span><img src="img/sv-manutenzione-1200.webp" srcset="img/sv-manutenzione-480.webp 480w, img/sv-manutenzione-800.webp 800w, img/sv-manutenzione-1200.webp 1200w" sizes="(max-width: 600px) 78vw, 26vw" width="1200" height="1200" alt="Un armadio di server con le luci accese" loading="lazy"><span class="n" aria-hidden="true">06</span></div><div class="meta"><small>Extra</small><h3>Manutenzione</h3><p>Aggiornamenti, backup e sicurezza: al sito penso io, tu pensi alla tua attività.</p><b>Canone mensile</b></div></article>
     <article class="card" data-c="Extra"><div class="ph"><img src="img/sv-google-1200.webp" srcset="img/sv-google-480.webp 480w, img/sv-google-800.webp 800w, img/sv-google-1200.webp 1200w" sizes="(max-width: 600px) 78vw, 26vw" width="1200" height="1200" alt="Uno smartphone aperto sulla ricerca di Google" loading="lazy"><span class="n" aria-hidden="true">07</span></div><div class="meta"><small>Extra</small><h3>Google e social</h3><p>Scheda Google, basi di SEO e profili social collegati, per farti trovare più facilmente.</p><b>Preventivo gratuito</b></div></article>
   </div>
@@ -774,7 +775,7 @@ html.hc .bar i{outline:1px solid #fff}
 <footer class="pad">
   <div class="big" id="big" role="img" aria-label="Logo FA di Francesco Alviani" title="Prova a cliccarmi"><svg aria-hidden="true" viewBox="0 0 64 32"><defs><linearGradient id="fag3" x1="0" y1="0" x2="64" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#16a7b6"/><stop offset=".3" stop-color="#2a6be0"/><stop offset=".55" stop-color="#6a35e0"/><stop offset=".8" stop-color="#b532c6"/><stop offset="1" stop-color="#e3354f"/></linearGradient></defs><g transform="translate(7 0) skewX(-12)" fill="url(#fag3)"><path class="pc" d="M0 0H33.5L31.2 7H7V13H17V19.5H7V32H0Z"/><path class="pc" d="M31.5 0H39.5L50 32H42.6L40.6 26H30.4L28.4 32H21ZM35.5 10.5L32.2 20.5H38.8Z" fill-rule="evenodd"/><rect class="pc" x="53" y="25" width="7" height="7"/></g></svg></div>
   <div class="cols">
-    <span><a href="#servizi">Servizi</a><a href="#metodo">Metodo</a><a href="#chi-sono">Chi sono</a><a href="plastic.html">Progetto PLASTIC</a><a href="#domande">Domande</a><a href="#contatti">Contatti</a><a href="en/" lang="en" hreflang="en">English</a></span>
+    <span><a href="#servizi">Servizi</a><a href="#metodo">Metodo</a><a href="#chi-sono">Chi sono</a><a href="siti-vetrina.html">Siti vetrina</a><a href="e-commerce.html">E-commerce</a><a href="restyling.html">Restyling</a><a href="plastic.html">Progetto PLASTIC</a><a href="#domande">Domande</a><a href="#contatti">Contatti</a><a href="en/" lang="en" hreflang="en">English</a></span>
     <span>© 2026 Francesco Alviani · Web Developer · <a class="leg" href="privacy.html">Privacy, cookie e note legali</a> · <button class="leg ab" type="button" data-acc aria-haspopup="dialog">Accessibilità</button><span class="secret"> · ↑↑↓↓←→←→BA</span></span>
   </div>
 </footer>
@@ -832,16 +833,16 @@ row.addEventListener('scroll',upd,{passive:true});
 const ro=new ResizeObserver(upd);ro.observe(row);
 const pick=c=>{tabs.forEach(t=>t.setAttribute('aria-pressed',t.textContent==c));row.querySelectorAll('.card').forEach(k=>k.hidden=!(c=='Tutto'||k.dataset.c==c));row.scrollLeft=0;upd();const n=row.querySelectorAll('.card:not([hidden])').length;document.getElementById('rst').textContent=n+' servizi mostrati'};
 tabs.forEach(t=>t.addEventListener('click',()=>pick(t.textContent)));
-document.querySelectorAll('[data-cat]').forEach(a=>a.addEventListener('click',()=>pick(a.dataset.cat)));
 const page=d=>{const c=row.querySelector('.card:not([hidden])'),w=c.offsetWidth+4;row.scrollBy({left:d*Math.max(w,Math.floor(row.clientWidth/w)*w),behavior:M.rm?'auto':'smooth'})};
 prev.addEventListener('click',()=>page(-1));next.addEventListener('click',()=>page(1));
 row.tabIndex=0;
 row.addEventListener('keydown',e=>{if(e.key=='ArrowRight'){e.preventDefault();page(1)}if(e.key=='ArrowLeft'){e.preventDefault();page(-1)}});
 let sx=0,sl=0,moved=false;
-row.addEventListener('pointerdown',e=>{if(e.pointerType!='mouse')return;sx=e.clientX;sl=row.scrollLeft;moved=false;row.classList.add('drag');row.setPointerCapture(e.pointerId)});
-row.addEventListener('pointermove',e=>{if(!row.classList.contains('drag'))return;const dx=e.clientX-sx;if(Math.abs(dx)>3)moved=true;row.scrollLeft=sl-dx});
+row.addEventListener('pointerdown',e=>{if(e.pointerType!='mouse')return;sx=e.clientX;sl=row.scrollLeft;moved=false;row.classList.add('drag')});
+row.addEventListener('pointermove',e=>{if(!row.classList.contains('drag'))return;const dx=e.clientX-sx;if(Math.abs(dx)>3&&!moved){moved=true;row.setPointerCapture(e.pointerId)}row.scrollLeft=sl-dx});
+row.addEventListener('dragstart',e=>e.preventDefault());
 const stop=()=>row.classList.remove('drag');
-row.addEventListener('pointerup',stop);row.addEventListener('pointercancel',stop);
+addEventListener('pointerup',stop);row.addEventListener('pointercancel',stop);
 row.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation()}},true);
 row.addEventListener('wheel',e=>{
   if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;

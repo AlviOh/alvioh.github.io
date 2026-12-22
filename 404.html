@@ -89,6 +89,14 @@ html.big{font-size:125%}html.big #hint{font-size:1rem}html.hc #count span,html.h
 <div id="live" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
 <script>
 {
+const EN=location.pathname.startsWith('/en/');
+if(EN){document.documentElement.lang='en';document.title='Page not found | Francesco Alviani';
+const t=(q,v)=>document.querySelector(q).textContent=v;
+t('h1','This page is in pieces.');t('.txt p','The address is wrong or the page no longer exists. You can go back to the site, or help Sitino put it back together.');
+t('.txt .btn.on','Back to home');t('.txt .btn:not(.on)','Write to me');t('#hint .k','Press space or click when the piece is aligned');t('#hint .t','Tap when the piece is aligned');t('#end a','Go to home');
+document.getElementById('tap').setAttribute('aria-label','Mini-game: drop the page piece when it is above the others');
+document.querySelector('.logo').setAttribute('aria-label','Francesco Alviani, go to the home page');
+document.querySelectorAll('a[href^="/"]').forEach(a=>a.href='/en'+a.getAttribute('href'))}
 const $=i=>document.getElementById(i),stage=$('stage'),cv=$('c'),x=cv.getContext('2d'),tap=$('tap'),end=$('end'),hint=$('hint');
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('calm');
 const COL=['#16a7b6','#2a6be0','#6a35e0','#b532c6','#e3354f'];
@@ -128,9 +136,9 @@ const reset=()=>{st=[{k:0,x:-W0/2,w:W0,sx:0}];deb=[];conf=[];pops=[];streak=0;cu
 
 const finish=win=>{state='end';endAt=performance.now();$('hint').classList.add('off');
   const n=st.length-1,pc=Math.min(99,Math.round(st.reduce((a,b)=>a+b.w,0)/st.length/W0*100));
-  const h=win?'Pagina ricostruita.':n==0?'Si è rotta subito.':'Si è rotta di nuovo.';
-  const t=win?(!cut?'Al 100%, senza una sbavatura. Sei più preciso di me.':`Pagina salvata al ${pc}%. Sitino ti ringrazia.`):n==0?'Il primo pezzo è il più facile, promesso.':n>=7?`${n} pezzi su ${GOAL}: ci eri quasi.`:`${n==1?'1 pezzo':n+' pezzi'} su ${GOAL}. Sitino sta bene, riprova.`;
-  end.querySelector('strong').textContent=h;end.querySelector('p').textContent=t;$('again').textContent=win?'Più veloce':'Riprova';
+  const h=EN?(win?'Page rebuilt.':n==0?'It broke right away.':'It broke again.'):win?'Pagina ricostruita.':n==0?'Si è rotta subito.':'Si è rotta di nuovo.';
+  const t=EN?(win?(cut?`Page saved at ${pc}%. Sitino thanks you.`:'100%, without a flaw. You are more precise than me.'):n==0?'The first piece is the easiest, promise.':`${n} of ${GOAL} pieces. Sitino is fine, try again.`):win?(!cut?'Al 100%, senza una sbavatura. Sei più preciso di me.':`Pagina salvata al ${pc}%. Sitino ti ringrazia.`):n==0?'Il primo pezzo è il più facile, promesso.':n>=7?`${n} pezzi su ${GOAL}: ci eri quasi.`:`${n==1?'1 pezzo':n+' pezzi'} su ${GOAL}. Sitino sta bene, riprova.`;
+  end.querySelector('strong').textContent=h;end.querySelector('p').textContent=t;$('again').textContent=EN?(win?'Faster':'Try again'):win?'Più veloce':'Riprova';
   if(win)boost=Math.min(1.8,boost*1.2);else boost=Math.max(1,boost);
   $('live').textContent=h+' '+t;
   if(win&&!rm)for(let i=0;i<150;i++)conf.push({x:W/2+(Math.random()-.5)*W*.5,y:H*.35,vx:(Math.random()-.5)*620,vy:-Math.random()*620-80,r:Math.random()*6+4,s:Math.random()*6,c:i%6?COL[i%5]:'#fff'});
@@ -141,7 +149,7 @@ const land=()=>{const p=st[st.length-1],b=cur,y=topY();let L=Math.max(p.x,b.x),R
   const n={k:b.k,x:L,w:Rr-L,sx:b.sx+L-b.x};
   if(Math.abs(b.x-p.x)<8){streak++;n.x=p.x;n.w=p.w;n.sx=p.sx;
     const g=Math.min(9,n.sx),q=Math.min(9,W0-n.sx-n.w);n.x-=g;n.sx-=g;n.w+=g+q;
-    pops.push({t:streak>1?'Perfetto x'+streak:'Perfetto!',y:y+H0,l:0})
+    pops.push({t:(EN?'Perfect':'Perfetto')+(streak>1?' x'+streak:'!'),y:y+H0,l:0})
   }else{streak=0;const left=b.x<p.x,w=b.w-n.w;cut+=w;deb.push({k:b.k,x:left?b.x:Rr,w,sx:left?b.sx:b.sx+n.w,y,vx:left?-120:120,vy:60,r:0,vr:left?-2.6:2.6})}
   n.hit=1;st.push(n);count();sit.sq=1;hint.classList.add('off');
   if(st.length-1==GOAL){cur=null;sit.mode='win';sit.x=n.x+n.w/2;finish(true);return}

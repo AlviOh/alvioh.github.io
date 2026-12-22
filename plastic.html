@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PLASTIC, e-commerce di moda | Francesco Alviani</title>
+<meta name="description" content="Come ho progettato e sviluppato il negozio online di PLASTIC, negozio di abbigliamento di Guastalla: tema su misura su WordPress e WooCommerce.">
+<link rel="canonical" href="https://francescoalviani.it/plastic.html">
+<link rel="alternate" hreflang="it" href="https://francescoalviani.it/plastic.html">
+<link rel="alternate" hreflang="en" href="https://francescoalviani.it/en/plastic.html">
+<link rel="alternate" hreflang="x-default" href="https://francescoalviani.it/plastic.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Francesco Alviani">
+<meta property="og:locale" content="it_IT">
+<meta property="og:url" content="https://francescoalviani.it/plastic.html">
+<meta property="og:title" content="PLASTIC, e-commerce di moda | Francesco Alviani">
+<meta property="og:description" content="Come ho progettato e sviluppato il negozio online di PLASTIC, negozio di abbigliamento di Guastalla: tema su misura su WordPress e WooCommerce.">
+<meta property="og:image" content="https://francescoalviani.it/anteprima-plastic.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PLASTIC">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-2%20-16%2068%2064%22%3E%3Crect%20x%3D%22-2%22%20y%3D%22-16%22%20width%3D%2268%22%20height%3D%2264%22%20rx%3D%2212%22%20fill%3D%22%230b0b0c%22/%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22fag%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%2264%22%20y2%3D%220%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2316a7b6%22/%3E%3Cstop%20offset%3D%22.3%22%20stop-color%3D%22%232a6be0%22/%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%236a35e0%22/%3E%3Cstop%20offset%3D%22.8%22%20stop-color%3D%22%23b532c6%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23e3354f%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg%20transform%3D%22translate%287%200%29%20skewX%28-12%29%22%20fill%3D%22url%28%23fag%29%22%3E%3Cpath%20d%3D%22M0%200H33.5L31.2%207H7V13H17V19.5H7V32H0Z%22/%3E%3Cpath%20d%3D%22M31.5%200H39.5L50%2032H42.6L40.6%2026H30.4L28.4%2032H21ZM35.5%2010.5L32.2%2020.5H38.8Z%22%20fill-rule%3D%22evenodd%22/%3E%3Crect%20class%3D%22pt%22%20x%3D%2253%22%20y%3D%2225%22%20width%3D%227%22%20height%3D%227%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>(()=>{const h=document.documentElement;let a={};try{a=JSON.parse(localStorage.getItem('accessibilita'))||{}}catch{}for(const k of['calm','big','hc'])h.classList.toggle(k,!!a[k]);if(a.tema)h.dataset.theme=a.tema;try{h.classList.toggle('vista',!!sessionStorage.getItem('apertura'))}catch{}})()</script>
+<meta name="theme-color" content="#0b0b0c">
+<link rel="preload" href="font/russo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Russo One";src:url(font/russo.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Archivo;font-weight:400 700;src:url(font/archivo.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b0b0c);
+--ink:light-dark(#0b0b0c,#f3f3f1);
+--mute:light-dark(#5d5d5a,#a3a3a0);
+--tile:light-dark(#f1f1ef,#19191a);
+--line:light-dark(#d8d8d5,#2d2d2e);
+--vio:#6a35e0;
+--grad:linear-gradient(90deg,#16a7b6 0%,#2a6be0 27%,#6a35e0 52%,#b532c6 76%,#e3354f 100%)}
+@supports not (color:light-dark(#fff,#000)){:root{--bg:#0b0b0c;--ink:#f3f3f1;--mute:#a3a3a0;--tile:#19191a;--line:#2d2d2e}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}img{display:block;width:100%;height:auto}main:focus{outline:none}
+:focus-visible{outline:3px solid light-dark(#5b28d0,#b9a3ff);outline-offset:3px}:is(header,.top,.tel,.cta) :focus-visible{outline-color:#fff}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:fixed;left:12px;top:-80px;z-index:9;background:#fff;color:#0b0b0c;padding:14px 20px;font-weight:700}.skip:focus{top:12px}
+.pad{padding-left:max(1.6vw,16px,env(safe-area-inset-left));padding-right:max(1.6vw,16px,env(safe-area-inset-right))}
+h1,h2,h3{font-family:"Russo One",Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.75rem,3.6vw,3.25rem)}p{margin:0;text-wrap:pretty}
+header{background:#0b0b0c;color:#fff;display:flex;align-items:center;gap:22px;padding-top:max(10px,env(safe-area-inset-top));padding-bottom:10px}
+.logo{font-family:"Russo One",sans-serif;text-transform:uppercase;text-decoration:none;display:flex;align-items:center;gap:10px;min-height:44px;font-size:1.1875rem;line-height:1.1;margin-right:auto}
+.logo svg{height:24px;width:auto;flex:none;overflow:visible}
+header>a:not(.logo){font-weight:600;font-size:.875rem;text-transform:uppercase;text-decoration:none;padding:12px 0;white-space:nowrap}
+.top{background:#0b0b0c;color:#fff;padding-top:clamp(36px,7vw,110px)}
+h1{font-size:min(17vw,17rem);line-height:.86;margin-left:-.04em}
+.top .r{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:22px 48px;padding:clamp(20px,3vw,40px) 0}
+.top .r p{font-size:clamp(1.125rem,1.9vw,1.625rem);line-height:1.4;max-width:34ch;font-weight:500}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border:1.5px solid currentColor;font-weight:700;font-size:.875rem;text-transform:uppercase;text-decoration:none;transition:background .25s,color .25s}
+@media(hover:hover){.btn:hover{background:#fff;color:#0b0b0c}}
+.full{margin:0;background:#0b0b0c}
+dl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px 28px;margin:0;padding-top:26px;padding-bottom:26px;border-bottom:1px solid var(--line)}
+dt{color:var(--mute);font-size:.875rem}dd{margin:2px 0 0;font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:18px clamp(28px,6vw,110px);padding-top:clamp(48px,7vw,110px);padding-bottom:clamp(48px,7vw,110px)}
+.two p{font-size:clamp(1.0625rem,1.5vw,1.375rem);max-width:58ch}.two p+p{margin-top:16px}
+.ch{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.ch li{padding:22px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:6px 28px}
+.ch h3{font-size:clamp(1.1875rem,1.7vw,1.5rem);line-height:1.15}.ch p{font-size:1.0625rem}
+.tel{background:#412000;color:#fff;overflow:hidden;padding-top:clamp(44px,6vw,90px)}
+.tel .t{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;align-items:end}.tel p{font-size:clamp(1.0625rem,1.4vw,1.25rem);max-width:46ch}
+.ph{display:grid;grid-template-columns:repeat(3,minmax(0,340px));justify-content:center;gap:clamp(10px,3vw,56px);margin-top:clamp(32px,5vw,70px);align-items:start}
+.ph img{border:clamp(4px,.6vw,9px) solid #0b0b0c;border-radius:clamp(16px,3vw,44px);aspect-ratio:390/760;object-fit:cover;object-position:top;margin-bottom:-14%}
+.ph img:nth-child(2){margin-top:40px}
+.cta{background:#0b0b0c;color:#fff;padding-top:clamp(56px,8vw,120px);padding-bottom:clamp(56px,8vw,120px)}
+.cta h2{font-size:clamp(2.125rem,6.4vw,6rem);max-width:14ch;margin-bottom:30px}
+footer{color:var(--mute);font-size:.875rem;padding-top:16px;padding-bottom:max(20px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px}footer a{padding:12px 0}
+html.big{font-size:125%}html.calm *{transition:none!important}html.hc{--mute:var(--ink);--line:var(--ink)}html.hc .tel{background:#0b0b0c}
+@media(max-width:1000px){dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.two,.tel .t,.ch li{grid-template-columns:minmax(0,1fr)}header{gap:14px}.logo{font-size:1rem}
+.ph{grid-template-columns:repeat(2,minmax(0,1fr))}.ph img:nth-child(3){display:none}}
+@media(max-width:400px){.logo span{display:none}dl{grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr))}}
+</style>
+</head>
+<body>
+<a class="skip" href="#testo">Vai al contenuto</a>
+<header class="pad"><a class="logo" href="./" aria-label="Francesco Alviani, vai alla home"><svg class="mark" viewBox="0 0 64 32" aria-hidden="true"><defs><linearGradient id="fag" x1="0" y1="0" x2="64" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#16a7b6"/><stop offset=".3" stop-color="#2a6be0"/><stop offset=".55" stop-color="#6a35e0"/><stop offset=".8" stop-color="#b532c6"/><stop offset="1" stop-color="#e3354f"/></linearGradient></defs><g transform="translate(7 0) skewX(-12)" fill="url(#fag)"><path d="M0 0H33.5L31.2 7H7V13H17V19.5H7V32H0Z"/><path d="M31.5 0H39.5L50 32H42.6L40.6 26H30.4L28.4 32H21ZM35.5 10.5L32.2 20.5H38.8Z" fill-rule="evenodd"/><rect class="pt" x="53" y="25" width="7" height="7"/></g></svg><span>Francesco Alviani</span></a><a href="en/plastic.html" lang="en" hreflang="en">English</a><a href="./">Torna al sito</a></header>
+<main id="testo" tabindex="-1">
+<div class="top pad"><h1>Plastic.</h1>
+  <div class="r"><p>Il negozio online di un negozio di abbigliamento di Guastalla. Progettato e sviluppato da me.</p><a class="btn" href="https://plasticclothing.it" target="_blank" rel="noopener">Visita il sito<span class="vh"> (si apre in una nuova scheda)</span></a></div></div>
+<div class="full"><img src="img/caso-home-1600.webp" srcset="img/caso-home-800.webp 800w, img/caso-home-1600.webp 1600w, img/caso-home-2880.webp 2880w" sizes="100vw" width="2880" height="1800" alt="Copertina del sito PLASTIC su computer: poltrona in pelle, gruccia e giradischi in una stanza scura" fetchpriority="high"></div>
+<section aria-label="Scheda del progetto"><dl class="pad"><div><dt>Cliente</dt><dd>PLASTIC, Guastalla (RE)</dd></div><div><dt>Anno</dt><dd>2026</dd></div><div><dt>Il mio lavoro</dt><dd>Progettazione, grafica e sviluppo</dd></div><div><dt>Tecnologia</dt><dd>WordPress, WooCommerce, tema su misura</dd></div><div><dt>Stato</dt><dd>Sito online, shop in apertura</dd></div></dl></section>
+<section class="two pad"><h2>Il punto di partenza.</h2><div><p>PLASTIC ha un negozio fisico a Guastalla e vuole portare i suoi capi anche online. La richiesta era chiara: un sito minimale, poche voci, le foto al centro. E la stessa esperienza su computer e telefono.</p><p>Sono partito dalle indicazioni e dai riferimenti scelti dal negozio e ho costruito un tema su misura, invece di adattare un modello già pronto.</p></div></section>
+<div class="full"><img src="img/caso-capi-1600.webp" srcset="img/caso-capi-800.webp 800w, img/caso-capi-1600.webp 1600w, img/caso-capi-2880.webp 2880w" sizes="100vw" width="2880" height="1800" alt="Due modelli con i capi PLASTIC nella homepage" loading="lazy"></div>
+<section class="two pad"><h2>Le scelte.</h2><ul class="ch" role="list"><li><h3>Prima la foto.</h3><p>La copertina occupa tutto lo schermo. La testata si riduce a logo, Home, Cerca e Carrello.</p></li><li><h3>Tre voci di menu.</h3><p>Shop, Store e Contatti. Il menu si apre solo con un clic, mai per sbaglio passando con il mouse.</p></li><li><h3>Un carrello che non interrompe.</h3><p>Si apre di lato, sopra la pagina: chi compra vede subito il totale e la soglia per la spedizione gratuita.</p></li><li><h3>Taglie senza sorprese.</h3><p>Le taglie esaurite restano visibili, in grigio e non selezionabili: si capisce subito cosa è disponibile.</p></li></ul></section>
+<section class="tel pad"><div class="t"><h2>Lo stesso negozio, sul telefono.</h2><p>Stessa copertina, stesso menu, stesse foto. Cambiano solo le proporzioni: su uno schermo piccolo Cerca e Carrello diventano icone.</p></div>
+  <div class="ph"><img src="img/caso-tel-home-800.webp" srcset="img/caso-tel-home-400.webp 400w, img/caso-tel-home-800.webp 800w, img/caso-tel-home-1170.webp 1170w" sizes="(max-width:760px) 46vw, 340px" width="1170" height="2532" alt="Homepage di PLASTIC su telefono" loading="lazy"><img src="img/caso-tel-menu-800.webp" srcset="img/caso-tel-menu-400.webp 400w, img/caso-tel-menu-800.webp 800w, img/caso-tel-menu-1170.webp 1170w" sizes="(max-width:760px) 46vw, 340px" width="1170" height="2532" alt="Menu di PLASTIC su telefono con le voci Shop, Store e Contatti" loading="lazy"><img src="img/caso-tel-store-800.webp" srcset="img/caso-tel-store-400.webp 400w, img/caso-tel-store-800.webp 800w, img/caso-tel-store-1170.webp 1170w" sizes="340px" width="1170" height="2532" alt="Pagina Store di PLASTIC su telefono" loading="lazy"></div></section>
+<section class="two pad"><h2>Facile da gestire.</h2><div><p>Testi, immagini e menu si cambiano dal pannello di WordPress, senza toccare il codice. I prodotti hanno taglie, descrizioni e categorie, gestite con WooCommerce.</p></div></section>
+<div class="full"><img src="img/caso-store-1600.webp" srcset="img/caso-store-800.webp 800w, img/caso-store-1600.webp 1600w, img/caso-store-2880.webp 2880w" sizes="100vw" width="2880" height="1800" alt="Pagina Store con le foto del negozio di Guastalla" loading="lazy"></div>
+<section class="two pad"><h2>A che punto è.</h2><div><p>Il sito è online. Lo shop aprirà presto: per questo qui non trovi numeri di vendita. Li aggiungerò quando saranno veri.</p></div></section>
+<section class="cta pad"><h2>Hai un negozio da portare online?</h2><a class="btn" href="./#contatti">Parliamone</a></section>
+</main>
+<footer class="pad"><span>© 2026 Francesco Alviani</span><a href="privacy.html">Privacy, cookie e note legali</a></footer>
+</body>
+</html>

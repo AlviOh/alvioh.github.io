@@ -53,6 +53,8 @@ button{font:inherit}
 .sec{padding-top:clamp(52px,6.5vw,96px)}
 
 .bar{background:#0b0b0c;color:#fff;font-size:0.8125rem;font-weight:600;text-align:center;padding:7px 16px}
+.bar .xmas{display:inline-flex;align-items:center;vertical-align:middle;gap:7px;margin:-4px 0 -4px 22px;padding:3px 0;text-decoration:underline;text-underline-offset:3px}.bar .xmas[hidden]{display:none}.bar .xmas svg{width:14px;height:16px}
+@media(hover:hover){.bar .xmas:hover{color:#ffd36b}}
 .bar i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3ddc84;margin-right:8px;vertical-align:1px}
 header{position:absolute;left:0;right:0;z-index:6;display:flex;align-items:center;gap:24px;padding-top:16px;color:#fff}
 .logo{font-family:"Russo One",sans-serif;font-size:1.1875rem;text-decoration:none;text-transform:uppercase;margin-right:auto;display:flex;align-items:center;gap:10px}
@@ -372,7 +374,7 @@ header.fix.ready{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 header.fix.show,header.fix:focus-within{transform:none}
 
 @media(max-width:760px){
-  .bar{font-size:0.7812rem;text-wrap:balance}
+  .bar{font-size:0.7812rem;text-wrap:balance}.bar span{display:inline}.bar .xmas{display:flex;width:max-content;margin:2px auto -3px;min-height:26px}
   .slide{height:clamp(420px,72vh,640px);height:clamp(420px,72svh,640px)}
   .slide::after{background:linear-gradient(0deg,rgba(0,0,0,.88),rgba(0,0,0,.72) 45%,rgba(0,0,0,.62) 66%,rgba(0,0,0,.05) 92%)}
   .slide .in{bottom:80px;right:20px;max-width:none}
@@ -571,7 +573,8 @@ html.hc .bar i{outline:1px solid #fff}
 <div id="pre" aria-hidden="true"><div class="cv l"><div class="ci"><svg viewBox="0 0 64 32"><g transform="translate(7 0) skewX(-12)" fill="url(#fag3)"><path d="M0 0H33.5L31.2 7H7V13H17V19.5H7V32H0Z"/><path d="M31.5 0H39.5L50 32H42.6L40.6 26H30.4L28.4 32H21ZM35.5 10.5L32.2 20.5H38.8Z" fill-rule="evenodd"/><rect x="53" y="25" width="7" height="7"/></g></svg><b>Portfolio</b><small>Francesco Alviani, web developer</small></div></div><div class="cv r"><div class="ci"><svg viewBox="0 0 64 32"><g transform="translate(7 0) skewX(-12)" fill="url(#fag3)"><path d="M0 0H33.5L31.2 7H7V13H17V19.5H7V32H0Z"/><path d="M31.5 0H39.5L50 32H42.6L40.6 26H30.4L28.4 32H21ZM35.5 10.5L32.2 20.5H38.8Z" fill-rule="evenodd"/><rect x="53" y="25" width="7" height="7"/></g></svg><b>Portfolio</b><small>Francesco Alviani, web developer</small></div></div><div class="seam"></div><div class="top"><span class="pbrand"><svg class="pmark" viewBox="0 0 64 32"><defs><linearGradient id="fag2" x1="0" y1="0" x2="64" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#16a7b6"/><stop offset=".3" stop-color="#2a6be0"/><stop offset=".55" stop-color="#6a35e0"/><stop offset=".8" stop-color="#b532c6"/><stop offset="1" stop-color="#e3354f"/></linearGradient></defs><g transform="translate(7 0) skewX(-12)" fill="url(#fag2)"><path class="p1" d="M0 0H33.5L31.2 7H7V13H17V19.5H7V32H0Z"/><path class="p2" d="M31.5 0H39.5L50 32H42.6L40.6 26H30.4L28.4 32H21ZM35.5 10.5L32.2 20.5H38.8Z" fill-rule="evenodd"/><rect class="p3" x="53" y="25" width="7" height="7"/></g></svg>Francesco Alviani</span><span>Web developer</span></div><div class="name">Alviani.<span>Alviani.</span></div><div class="num" id="pnum">000</div></div>
 <script>{const h=document.documentElement;h.classList.contains('vista')?document.getElementById('pre').remove():h.classList.add('loading');try{sessionStorage.setItem('apertura','1')}catch{}}</script>
 
-<aside class="bar" aria-label="Availability"><i></i>Available for new projects&nbsp;· Lake Garda, Italy, and remote</aside>
+<aside class="bar" aria-label="Availability"><i></i><span>Available for new projects&nbsp;· Lake Garda, Italy, and remote</span><a class="xmas" href="christmas.html" hidden><svg viewBox="0 0 14 16" aria-hidden="true"><path fill="#3ddc84" d="M7 2l3.6 4.4H9l3 3.8H9.9L13.5 14h-13L4.100 10.200H2l3-3.800H3.400Z"/><path fill="#ffd36b" d="M7 0l.8 1.600 1.700.200-1.200 1.200.300 1.700L7 3.900l-1.600.800.300-1.700L4.500 1.800l1.700-.200Z"/><path fill="#e3354f" d="M5.500 14h3v2h-3Z"/></svg>Build my Christmas tree</a></aside>
+<script>/* link delle feste: sparisce da solo dopo il 6 gennaio 2027 */if(Date.now()<Date.parse('2027-01-07T00:00:00+01:00'))document.querySelector('.xmas').hidden=false</script>
 
 <header class="pad">
   <a class="logo" href="#top" aria-label="Francesco Alviani, back to top"><svg class="mark" viewBox="0 0 64 32" aria-hidden="true"><defs><linearGradient id="fag" x1="0" y1="0" x2="64" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#16a7b6"/><stop offset=".3" stop-color="#2a6be0"/><stop offset=".55" stop-color="#6a35e0"/><stop offset=".8" stop-color="#b532c6"/><stop offset="1" stop-color="#e3354f"/></linearGradient></defs><g transform="translate(7 0) skewX(-12)" fill="url(#fag)"><path d="M0 0H33.5L31.2 7H7V13H17V19.5H7V32H0Z"/><path d="M31.5 0H39.5L50 32H42.6L40.6 26H30.4L28.4 32H21ZM35.5 10.5L32.2 20.5H38.8Z" fill-rule="evenodd"/><rect class="pt" x="53" y="25" width="7" height="7"/></g></svg><span>Francesco Alviani</span></a>
